@@ -6,6 +6,9 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10264a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>PTY-TECH | Admin Dashboard</title>
 
   <style>
@@ -164,10 +167,15 @@ html{scroll-padding-top:145px}
   html{scroll-padding-top:125px}
 }
 
-  </style>
+  
+/* PWA connectivity indicator */
+#connectivityBanner{position:sticky;top:0;z-index:19;padding:8px 16px;text-align:center;font-size:12px;font-weight:700;background:#123b2d;color:#9ff0c9;border-bottom:1px solid #28664e}
+#connectivityBanner.is-offline{background:#49351b;color:#ffe0a3;border-color:#80602c}
+</style>
 </head>
 
 <body>
+  <div id="connectivityBanner" role="status" aria-live="polite">Online · PTY-TECH Server ချိတ်ဆက်မှု ရှိသည်</div>
   <header>
     <button id="menuToggle" class="menu-toggle hidden" type="button" aria-label="Open navigation" aria-expanded="false">☰ <span>Menu</span></button>
     <div class="brand-lockup">
@@ -2043,6 +2051,27 @@ html{scroll-padding-top:145px}
     });
 
     start();
+
+    // PWA: cache the app shell for reliable reopening without a connection.
+    const connectivityBanner = document.getElementById("connectivityBanner");
+    function updateConnectivityBanner() {
+      const online = navigator.onLine;
+      connectivityBanner.classList.toggle("is-offline", !online);
+      connectivityBanner.textContent = online
+        ? "Online · PTY-TECH Server ချိတ်ဆက်မှု ရှိသည်"
+        : "Offline · App Shell ကို ဖွင့်ထားသည် — Database လုပ်ဆောင်ချက်များအတွက် Internet လိုအပ်သည်";
+    }
+    window.addEventListener("online", updateConnectivityBanner);
+    window.addEventListener("offline", updateConnectivityBanner);
+    updateConnectivityBanner();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .then(() => console.info("PTY-TECH PWA service worker registered"))
+          .catch(error => console.warn("PTY-TECH PWA registration failed:", error));
+      });
+    }
   </script>
 </body>
 </html>
