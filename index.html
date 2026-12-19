@@ -569,6 +569,7 @@ html{scroll-padding-top:145px}
 
     const OFFLINE_PIN_KEY = "pty-tech-offline-admin-v1";
     let offlineMode = false;
+    let offlineFallbackAvailable = false;
 
     function bytesToHex(bytes) {
       return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -611,7 +612,10 @@ html{scroll-padding-top:145px}
     });
     document.getElementById("offlineLoginForm").addEventListener("submit", async event => {
       event.preventDefault();
-      if (navigator.onLine) { showMessage("Internet ရှိနေပါသည်။ ပုံမှန် Online Login ကို အသုံးပြုပါ။", true); return; }
+      if (navigator.onLine && !offlineFallbackAvailable) {
+        showMessage("Online Server ရရှိနိုင်ပါသည်။ ပုံမှန် Online Login ကို အသုံးပြုပါ။", true);
+        return;
+      }
       const credential = readOfflineCredential();
       const pin = document.getElementById("offlinePin").value;
       if (!credential || credential.version !== 1 || !/^\d{6}$/.test(pin)) { showMessage("Offline PIN မမှန်ပါ သို့မဟုတ် Setup မရှိသေးပါ။", true); return; }
@@ -1949,6 +1953,7 @@ html{scroll-padding-top:145px}
           const saved = readOfflineCredential();
           const networkFailure = /fetch|network|server တုံ့ပြန်မှု/i.test(String(error.message || error));
           if (networkFailure && saved && saved.version === 1 && saved.userId) {
+            offlineFallbackAvailable = true;
             showOfflineLogin();
             showMessage("Server ကို မချိတ်ဆက်နိုင်ပါ။ Offline Admin PIN ဖြင့် ဝင်ပါ။", true);
           } else {
@@ -2166,6 +2171,7 @@ html{scroll-padding-top:145px}
         // previously verified local Admin PIN instead of blocking startup.
         const saved = readOfflineCredential();
         if (saved && saved.version === 1 && saved.userId) {
+          offlineFallbackAvailable = true;
           showOfflineLogin();
           showMessage("Server ချိတ်ဆက်မရပါ။ ဒီစက်၏ Offline Admin PIN ဖြင့် ဝင်နိုင်သည်။", true);
         } else {
