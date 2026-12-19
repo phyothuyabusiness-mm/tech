@@ -554,15 +554,30 @@ tbody tr:hover{background:#f4f7ff}
     function addVoucherItem() {
       const body = document.getElementById("voucherItems");
       if (!body) return;
-      const n = ++voucherRowCount;
+      const n = body.children.length + 1;
+      voucherRowCount = n;
       const tr = document.createElement("tr");
       tr.innerHTML = '<td style="padding:5px;text-align:center;border-bottom:1px solid #e2e8f0">'+n+'</td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input aria-label="Item '+n+'" placeholder="Item / Service" style="width:100%;min-width:150px;color:#14213d;background:#fff;border:1px solid #cbd5e1"></td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input class="vqty" type="number" min="0" step="1" value="1" style="width:70px;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input class="vprice" type="number" min="0" step="1" value="0" style="width:125px;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td class="vamount" style="padding:10px;text-align:right;border-bottom:1px solid #e2e8f0">0</td><td class="no-print" style="padding:5px"><button type="button" class="secondary vremove" aria-label="Remove item">×</button></td>';
       body.appendChild(tr);
       tr.querySelectorAll(".vqty,.vprice").forEach(input => input.addEventListener("input", calculateVoucher));
-      tr.querySelector(".vremove").addEventListener("click", () => { tr.remove(); renumberVoucher(); calculateVoucher(); });
+      tr.querySelector(".vremove").addEventListener("click", () => {
+        if (body.children.length <= 1) return;
+        tr.remove();
+        renumberVoucher();
+        calculateVoucher();
+      });
       calculateVoucher();
     }
-    function renumberVoucher() { document.querySelectorAll("#voucherItems tr").forEach((tr,i) => tr.cells[0].textContent = i+1); }
+    function renumberVoucher() {
+      const rows = document.querySelectorAll("#voucherItems tr");
+      rows.forEach((row, i) => {
+        const number = i + 1;
+        row.cells[0].textContent = number;
+        const itemInput = row.querySelector('input[aria-label^="Item"]');
+        if (itemInput) itemInput.setAttribute("aria-label", "Item " + number);
+      });
+      voucherRowCount = rows.length;
+    }
     function calculateVoucher() {
       let total = 0;
       document.querySelectorAll("#voucherItems tr").forEach(tr => {
@@ -623,7 +638,8 @@ tbody tr:hover{background:#f4f7ff}
       const body = document.getElementById("voucherItems");
       body.replaceChildren();
       voucherRowCount = 0;
-      // Start with no item rows. Add rows only when the user clicks Add Item.
+      // Keep Item 1 visible by default; further rows are added on demand.
+      addVoucherItem();
       calculateVoucher();
     }
     async function initVoucher() {
