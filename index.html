@@ -213,6 +213,18 @@ html{scroll-padding-top:145px}
         </button>
       </div>
 
+      <section class="card" id="excelSyncModule" style="margin:18px 0">
+        <h3>▦ Excel / OneDrive Sync · Excel ချိတ်ဆက်မှု</h3>
+        <p class="muted">OneDrive Personal မှာ Workbook ဖိုင်ကို Sync လုပ်ပြီး Excel မှာ ပြင်ဆင်ထားတဲ့ Repair Job စာရင်းကို Website Database သို့ ပြန်သွင်းနိုင်သည်။ Import လုပ်ရာတွင် ID ပါသော ရှိပြီးသား Job များကိုသာ Update လုပ်မည်။ ဖျက်ခြင်းမလုပ်ပါ။</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button type="button" id="exportExcelJobs">↓ Excel ထုတ်ရန်</button>
+          <button type="button" id="importExcelJobs" class="secondary">↑ Excel မှ Update လုပ်ရန်</button>
+          <input type="file" id="excelJobsFile" accept=".xlsx,.xls" hidden>
+          <span id="excelSyncStatus" class="muted" role="status" aria-live="polite">OneDrive folder ထဲသို့ Excel ဖိုင်ကို သိမ်းပါ။</span>
+        </div>
+        <p class="muted" style="font-size:12px;margin-bottom:0">သတိပြုရန်: Excel ဖိုင်ကို OneDrive folder ထဲ Save လုပ်ပြီး OneDrive sync ပြီးမှ Website မှ Import လုပ်ပါ။ တစ်ချိန်တည်းမှာ Website နဲ့ Excel နှစ်ခုစလုံးက Job တစ်ခုကို ပြင်ဆင်ခြင်းကို ရှောင်ပါ။</p>
+      </section>
+
       <div class="module-strip" id="overviewMetrics" aria-label="Repair status overview">
         <div class="module-tile status-overview-tile" role="button" tabindex="0" data-status-filter="received"><div class="tile-icon">↓</div><strong id="statusCountReceived">—</strong><span>လက်ခံရရှိ · Received</span></div>
         <div class="module-tile status-overview-tile" role="button" tabindex="0" data-status-filter="diagnosing"><div class="tile-icon">⌕</div><strong id="statusCountDiagnosing">—</strong><span>စစ်ဆေးနေဆဲ · Diagnosing</span></div>
@@ -493,6 +505,7 @@ html{scroll-padding-top:145px}
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
@@ -1387,6 +1400,94 @@ html{scroll-padding-top:145px}
     document.getElementById("reportPeriod")?.addEventListener("change", () => updateReports(reportJobRows));
     document.getElementById("exportReport")?.addEventListener("click", exportReportCSV);
     document.getElementById("refreshReport")?.addEventListener("click", loadJobs);
+
+    // OneDrive Personal file-based Excel bridge (Repair Jobs only)
+    const excelSyncStatus = document.getElementById("excelSyncStatus");
+    const excelColumns = [
+      "id","job_no","tracking_code","customer_name","customer_phone","customer_address",
+      "device_type","brand_model","problem_description","status","estimated_cost",
+      "repair_cost","technician_notes","received_at","updated_at","estimated_completion_date"
+    ];
+    function setExcelSyncStatus(text, error = false) {
+      if (excelSyncStatus) {
+        excelSyncStatus.textContent = text;
+        excelSyncStatus.style.color = error ? "#ff7285" : "#35d39a";
+      }
+    }
+    document.getElementById("exportExcelJobs")?.addEventListener("click", async () => {
+      const btn = document.getElementById("exportExcelJobs");
+      if (!db || !currentUserId) return showMessage("Admin Login ဝင်ပါ။", true);
+      if (!window.XLSX) return setExcelSyncStatus("Excel Library မဖွင့်နိုင်ပါ။ Internet ကိုစစ်ပါ။", true);
+      setButtonBusy(btn, true, "Excel ပြုလုပ်နေသည်...");
+      try {
+        const { data, error } = await db.from("repair_jobs").select(excelColumns.join(",")).order("received_at", {ascending:false}).limit(5000);
+        if (error) throw error;
+        const rows = (data || []).map(row => Object.fromEntries(excelColumns.map(k => [k, row[k] ?? ""])));
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.json_to_sheet(rows, {header:excelColumns});
+        ws["!freeze"] = {xSplit:0,ySplit:1};
+        ws["!cols"] = excelColumns.map(k => ({wch: Math.max(14, Math.min(30,k.length+5))}));
+        XLSX.utils.book_append_sheet(wb, ws, "RepairJobs");
+        const guide = [
+          ["PTY-TECH Excel Sync Guide"],
+          ["Edit existing rows only. Keep the id column unchanged."],
+          ["Do not delete rows to delete jobs; deletion is not synced."],
+          ["After saving this .xlsx file in OneDrive and waiting for sync, import it from the website."],
+          ["If a job was changed in both places, compare Updated At and resolve manually before importing."]
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(guide), "ReadMe");
+        const stamp = new Date().toISOString().slice(0,10);
+        XLSX.writeFile(wb, "PTY-TECH-RepairJobs-"+stamp+".xlsx");
+        setExcelSyncStatus((rows.length)+" Jobs ကို Excel ထုတ်ပြီးပါပြီ။ OneDrive folder ထဲ Save/Move လုပ်ပါ။");
+      } catch (e) {
+        setExcelSyncStatus("Export မအောင်မြင်ပါ: "+e.message, true);
+      } finally { setButtonBusy(btn, false); }
+    });
+    document.getElementById("importExcelJobs")?.addEventListener("click", () => {
+      if (!db || !currentUserId) return showMessage("Admin Login ဝင်ပါ။", true);
+      document.getElementById("excelJobsFile")?.click();
+    });
+    document.getElementById("excelJobsFile")?.addEventListener("change", async event => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        if (!window.XLSX) throw new Error("Excel Library မဖွင့်နိုင်ပါ။ Internet ကိုစစ်ပါ။");
+        const wb = XLSX.read(await file.arrayBuffer(), {type:"array",cellDates:false});
+        const ws = wb.Sheets["RepairJobs"];
+        if (!ws) throw new Error("RepairJobs Worksheet မတွေ့ပါ။ PTY-TECH မှ Export လုပ်ထားသောဖိုင်ကို သုံးပါ။");
+        const raw = XLSX.utils.sheet_to_json(ws, {defval:"",raw:false});
+        if (!raw.length) throw new Error("ပြင်ဆင်ထားသော Job စာရင်း မရှိပါ။");
+        const editable = ["id","customer_name","customer_phone","customer_address","device_type","brand_model","problem_description","status","estimated_cost","repair_cost","technician_notes","estimated_completion_date"];
+        const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+        const updates = [];
+        for (let n=0;n<raw.length;n++) {
+          const row=raw[n], id=String(row.id||"").trim();
+          if (!id) continue;
+          if (!uuid.test(id)) throw new Error("Excel Row "+(n+2)+" တွင် ID မမှန်ပါ။ ID column ကို မပြင်ပါနှင့်။");
+          const obj={id};
+          for (const key of editable) {
+            if (key==="id" || row[key]==="") continue;
+            if (["estimated_cost","repair_cost"].includes(key)) {
+              const v=Number(String(row[key]).replace(/,/g,""));
+              if (!Number.isFinite(v) || v<0) throw new Error("Row "+(n+2)+" တွင် "+key+" ငွေပမာဏ မမှန်ပါ။");
+              obj[key]=v;
+            } else obj[key]=String(row[key]);
+          }
+          updates.push(obj);
+        }
+        if (!updates.length) throw new Error("မှန်ကန်သော ID ပါသည့် Job မတွေ့ပါ။");
+        const confirmed=window.confirm(updates.length+" ခုသော ရှိပြီးသား Repair Job များကို Database ထဲ Update လုပ်မည်။ Excel မှာ ဖျက်ထားသော Row များကို မဖျက်ပါ။ ဆက်လုပ်မလား?");
+        if (!confirmed) return;
+        setExcelSyncStatus("Database သို့ Update လုပ်နေသည်...");
+        const {error}=await db.from("repair_jobs").upsert(updates,{onConflict:"id"});
+        if (error) throw error;
+        setExcelSyncStatus(updates.length+" Jobs ကို Website Database သို့ Update လုပ်ပြီးပါပြီ။");
+        await loadJobs();
+        showMessage("Excel မှ Repair Jobs "+updates.length+" ခု Update လုပ်ပြီးပါပြီ။");
+      } catch(e) {
+        setExcelSyncStatus("Import မအောင်မြင်ပါ: "+e.message,true);
+      } finally { event.target.value=""; }
+    });
 
     async function loadJobs() {
       if (!db || !currentUserId) return;
