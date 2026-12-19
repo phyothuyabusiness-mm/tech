@@ -850,7 +850,7 @@ tbody tr:hover{background:#f4f7ff}
             document.head.appendChild(script);
           });
         }
-        const canvas = await window.html2canvas(area, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false});
+        const canvas = await window.html2canvas(area, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, onclone: (clonedDoc) => { clonedDoc.querySelectorAll("#voucherPrintArea .no-print").forEach((el) => { el.style.display = "none"; }); }});
         const link = document.createElement("a");
         const voucherNo = (document.getElementById("voucherNumber")?.value || "PTY-TECH-Voucher").replace(/[^a-z0-9_-]/gi, "_");
         link.download = voucherNo + ".png";
