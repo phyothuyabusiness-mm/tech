@@ -599,9 +599,36 @@ tbody tr:hover{background:#f4f7ff}
       if (matches.length === 1) setVoucherCustomer(matches[0]);
       else if (matches.length > 1) showMessage("ဒီအမည်နဲ့ Job အများကြီးရှိပါတယ်။ Repair Jobs မှ သက်ဆိုင်ရာ Job ရဲ့ ဘောင်ချာထုတ်ရန် ကိုနှိပ်ပါ။", true);
     });
+    function localVoucherDate(now = new Date()) {
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return year + "-" + month + "-" + day;
+    }
+    function startNewVoucher() {
+      const now = new Date();
+      const date = localVoucherDate(now);
+      const time = String(now.getHours()).padStart(2, "0") +
+        String(now.getMinutes()).padStart(2, "0") +
+        String(now.getSeconds()).padStart(2, "0");
+      const number = "V-" + date.replace(/-/g, "") + "-" + time;
+      document.getElementById("voucherNumber").value = number;
+      document.getElementById("voucherDate").value = date;
+      document.getElementById("voucherCustomer").value = "";
+      document.getElementById("voucherJobNo").value = "";
+      document.getElementById("voucherTracking").value = "";
+      ["voucherPhone", "voucherAddress", "voucherDevice", "voucherProblem"].forEach(id => {
+        document.getElementById(id).textContent = "—";
+      });
+      const body = document.getElementById("voucherItems");
+      body.replaceChildren();
+      voucherRowCount = 0;
+      for (let i = 0; i < 8; i++) addVoucherItem();
+      calculateVoucher();
+    }
     async function initVoucher() {
       const date = document.getElementById("voucherDate");
-      if (date && !date.value) date.value = new Date().toISOString().slice(0,10);
+      if (date && !date.value) date.value = localVoucherDate();
       if (db && currentUserId) {
         const {data,error} = await db.from("repair_jobs").select("id,job_no,customer_name,customer_phone,customer_address,device_type,brand_model,problem_description,tracking_code,estimated_cost,repair_cost,received_at").order("received_at",{ascending:false}).limit(1000);
         if (!error && data) {
@@ -882,7 +909,7 @@ tbody tr:hover{background:#f4f7ff}
         if (link.dataset.view === "customers") loadCustomers();
         if (link.dataset.view === "inventory") loadInventory();
         if (link.dataset.view === "finance") loadFinance();
-        if (link.dataset.view === "voucher") initVoucher();
+        if (link.dataset.view === "voucher") { startNewVoucher(); initVoucher(); }
         if (link.dataset.view === "voucherHistory") loadVoucherHistory();
         if (link.dataset.view === "recycleBin") loadRecycleBin();
         setMenuOpen(false);
@@ -1452,6 +1479,7 @@ tbody tr:hover{background:#f4f7ff}
         voucherButton.style.marginTop = "6px";
         voucherButton.textContent = "▤ ဘောင်ချာထုတ်ရန်";
         voucherButton.addEventListener("click", async () => {
+          startNewVoucher();
           await initVoucher();
           setVoucherCustomer(job);
           showDashboardView("voucher");
