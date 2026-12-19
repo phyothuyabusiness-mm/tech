@@ -623,7 +623,7 @@ tbody tr:hover{background:#f4f7ff}
       const body = document.getElementById("voucherItems");
       body.replaceChildren();
       voucherRowCount = 0;
-      for (let i = 0; i < 8; i++) addVoucherItem();
+      // Start with no item rows. Add rows only when the user clicks Add Item.
       calculateVoucher();
     }
     async function initVoucher() {
@@ -653,7 +653,7 @@ tbody tr:hover{background:#f4f7ff}
           };
         }
       }
-      if (!document.querySelector("#voucherItems tr")) for (let i=0;i<8;i++) addVoucherItem();
+      // Keep the voucher item list empty until the user explicitly adds an item.
     }
     let voucherHistoryCache = [];
     function getVoucherSnapshot() {
