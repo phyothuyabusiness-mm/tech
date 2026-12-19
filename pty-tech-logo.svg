@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 435">
+<defs>
+ <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00b9ef"/><stop offset=".35" stop-color="#0752c5"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#082b70"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08c7ff"/><stop offset=".55" stop-color="#0755ce"/><stop offset="1" stop-color="#001d65"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="720" height="435" fill="#fff"/>
+<ellipse cx="365" cy="211" rx="199" ry="192" fill="#d8e2ec" opacity=".65" filter="url(#shadow)"/>
+<path d="M165 212C165 104 251 27 357 27c105 0 196 76 211 175" fill="none" stroke="url(#ring)" stroke-width="10"/>
+<path d="M167 218c7 103 94 181 195 183 77 2 147-37 185-96" fill="none" stroke="url(#ring)" stroke-width="13"/>
+<path d="M210 340c92 30 222 29 323-25l-42 55c-92 46-193 40-281-30z" fill="url(#blue)"/>
+<g fill="#0753b9"><path d="M248 91h12v12h-12zM236 108h10v10h-10zM258 112h12v12h-12zM235 130h11v11h-11zM256 135h10v10h-10z"/></g>
+<path d="M213 236l42-91c4-9 13-14 23-14h57c13 0 21 13 16 25l-11 24c-4 8-12 13-21 13h-31l-11 25h-30l-34 36z" fill="url(#blue)"/>
+<path d="M270 205h52c12 0 21-6 29-15l16-18h-34l-12 13h-42z" fill="#fff"/>
+<text x="285" y="211" font-family="Arial,sans-serif" font-size="49" font-weight="900" font-style="italic" fill="#06295f">PTY-TECH</text>
+<path d="M292 221c74-23 147-28 204-5" fill="none" stroke="#0785dc" stroke-width="5"/>
+<text x="360" y="244" font-family="Arial,sans-serif" font-size="17" font-weight="700" font-style="italic" text-anchor="middle" fill="#102b50">Professional Welding &amp; Solar Solutions</text>
+<g font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#101c2b" text-anchor="middle">
+ <text x="253" y="314">Welding Machine</text><text x="253" y="330">Repair</text>
+ <text x="374" y="314">Solar System</text><text x="374" y="330">Installation</text>
+ <text x="493" y="314">Technical</text><text x="493" y="330">Consultancy</text>
+</g>
+<g fill="none" stroke="#0b376e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M238 270l-13 25 15 8 20-24-6-13zM239 273l10 8M230 293l8 7"/>
+ <path d="M348 277l35 0 7 23h-50zM352 271l-7-8M355 271l7-10M363 271l9-7M370 271l11-5" />
+ <path d="M475 268l25 27m-20-32l-9 9 28 28 9-9zM485 287l-18 18m35-42l12-12m-6 19l12-12"/>
+</g>
+<path d="M322 264v70M425 264v70" stroke="#7b9bb8" stroke-width="1.5"/>
+</svg>
