@@ -278,7 +278,7 @@ tbody tr:hover{background:#f4f7ff}
 
       <div class="card" id="voucherModule">
         <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
-          <h3 style="margin:0">▤ New Voucher · ပြုပြင်စရိတ်ဘောင်ချာ</h3>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h3 id="voucherHeading" style="margin:0">☀️ Solar Voucher · ဆိုလာဘောင်ချာ</h3><label style="color:#334155;font-size:13px">Voucher Mode<select id="voucherMode" style="display:block;margin-top:4px;padding:8px;color:#14213d;background:#fff;border:1px solid #cbd5e1;border-radius:8px"><option value="solar">☀️ Solar</option><option value="welding">⚡ Welding</option><option value="service">🔧 Service</option></select></label></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" id="addVoucherRow">＋ Item ထည့်ရန်</button><button type="button" class="secondary" id="saveVoucher">💾 ဘောင်ချာသိမ်းမည်</button><button type="button" id="saveVoucherPdf">📄 PDF သိမ်းရန်</button><button type="button" id="saveVoucherImage">🖼 Image သိမ်းရန်</button><button type="button" class="secondary" id="printVoucher">🖨 Print</button></div>
         </div>
         <p class="muted">PTY-TECH အမှတ်တံဆိပ်ပါ ဘောင်ချာကို ဖြည့်ပြီး Print ထုတ်နိုင်ပါသည်။ Amount နှင့် Total ကို အလိုအလျောက်တွက်ချက်ပေးသည်။</p>
@@ -298,6 +298,7 @@ tbody tr:hover{background:#f4f7ff}
             <label style="color:#334155">Repair Job No. · Job ရွေးရန်<select id="voucherJobNo" style="display:block;width:100%;margin-top:5px;padding:10px;color:#14213d;background:#fff;border:1px solid #cbd5e1;border-radius:8px"><option value="">— Job နံပါတ်ရွေးပါ —</option></select></label>
             <label style="color:#334155">Tracking Code<input id="voucherTracking" placeholder="Tracking Code" style="display:block;width:100%;margin-top:5px;color:#14213d;background:#fff;border:1px solid #cbd5e1"></label>
           </div>
+          <datalist id="voucherItemOptions"></datalist>
           <div id="voucherCustomerDetails" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:-6px 0 18px;padding:14px;background:#f1f5f9;border:1px solid #dbe4ef;border-radius:10px;color:#334155"><div><strong>Phone:</strong> <span id="voucherPhone">—</span></div><div><strong>Address:</strong> <span id="voucherAddress">—</span></div><div><strong>Device:</strong> <span id="voucherDevice">—</span></div><div><strong>Problem:</strong> <span id="voucherProblem">—</span></div></div>
           <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:570px;color:#14213d"><thead><tr style="background:#0b2d5c;color:#fff"><th style="padding:11px;text-align:center">No</th><th style="padding:11px;text-align:left">Item</th><th style="padding:11px;text-align:right">Qty</th><th style="padding:11px;text-align:right">Unit Price (MMK)</th><th style="padding:11px;text-align:right">Amount (MMK)</th><th class="no-print" style="padding:8px"></th></tr></thead><tbody id="voucherItems"></tbody><tfoot><tr><td colspan="4" style="padding:14px;text-align:right;font-weight:800;border-top:2px solid #0b2d5c">TOTAL (MMK)</td><td id="voucherTotal" style="padding:14px;text-align:right;font-weight:900;border-top:2px solid #0b2d5c">0</td><td class="no-print"></td></tr></tfoot></table></div>
           <div style="display:flex;justify-content:space-between;gap:24px;margin-top:42px;flex-wrap:wrap"><div style="min-width:180px;border-top:1px solid #94a3b8;padding-top:8px">Customer Signature</div><div style="min-width:180px;border-top:1px solid #94a3b8;padding-top:8px;text-align:right">Authorized Signature</div></div>
@@ -557,7 +558,7 @@ tbody tr:hover{background:#f4f7ff}
       const n = body.children.length + 1;
       voucherRowCount = n;
       const tr = document.createElement("tr");
-      tr.innerHTML = '<td style="padding:5px;text-align:center;border-bottom:1px solid #e2e8f0">'+n+'</td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input aria-label="Item '+n+'" placeholder="Item / Service" style="width:100%;min-width:150px;color:#14213d;background:#fff;border:1px solid #cbd5e1"></td><td style="padding:5px;text-align:right;border-bottom:1px solid #e2e8f0"><input class="vqty" type="number" min="0" step="1" value="1" style="display:block;width:70px;margin-left:auto;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td style="padding:5px;text-align:right;border-bottom:1px solid #e2e8f0"><input class="vprice" type="number" min="0" step="1" value="0" style="display:block;width:125px;margin-left:auto;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td class="vamount" style="padding:10px;text-align:right;border-bottom:1px solid #e2e8f0">0</td><td class="no-print" style="padding:5px"><button type="button" class="secondary vremove" aria-label="Remove item">×</button></td>';
+      tr.innerHTML = '<td style="padding:5px;text-align:center;border-bottom:1px solid #e2e8f0">'+n+'</td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input aria-label="Item '+n+'" list="voucherItemOptions" placeholder="Item / Service" style="width:100%;min-width:150px;color:#14213d;background:#fff;border:1px solid #cbd5e1"></td><td style="padding:5px;text-align:right;border-bottom:1px solid #e2e8f0"><input class="vqty" type="number" min="0" step="1" value="1" style="display:block;width:70px;margin-left:auto;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td style="padding:5px;text-align:right;border-bottom:1px solid #e2e8f0"><input class="vprice" type="number" min="0" step="1" value="0" style="display:block;width:125px;margin-left:auto;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td class="vamount" style="padding:10px;text-align:right;border-bottom:1px solid #e2e8f0">0</td><td class="no-print" style="padding:5px"><button type="button" class="secondary vremove" aria-label="Remove item">×</button></td>';
       body.appendChild(tr);
       tr.querySelectorAll(".vqty,.vprice").forEach(input => input.addEventListener("input", calculateVoucher));
       tr.querySelector(".vremove").addEventListener("click", () => {
@@ -628,6 +629,9 @@ tbody tr:hover{background:#f4f7ff}
         String(now.getSeconds()).padStart(2, "0");
       const number = "V-" + date.replace(/-/g, "") + "-" + time;
       document.getElementById("voucherNumber").value = number;
+      const mode = document.getElementById("voucherMode");
+      if (mode) mode.value = "solar";
+      updateVoucherMode();
       document.getElementById("voucherDate").value = date;
       document.getElementById("voucherCustomer").value = "";
       document.getElementById("voucherJobNo").value = "";
@@ -642,6 +646,24 @@ tbody tr:hover{background:#f4f7ff}
       addVoucherItem();
       calculateVoucher();
     }
+    function updateVoucherMode() {
+      const mode = document.getElementById("voucherMode")?.value || "solar";
+      const configs = {
+        solar: { title: "☀️ Solar Voucher · ဆိုလာဘောင်ချာ", items: ["Solar Inverter", "Solar Panel", "Battery", "PV Cable", "MC4 Connector", "DC MCCB", "AC MCCB", "Installation Service", "Solar Maintenance"] },
+        welding: { title: "⚡ Welding Voucher · ဝရိန်စက်ဘောင်ချာ", items: ["Welding Machine Repair", "IGBT", "MOSFET", "Diode", "Bridge Rectifier", "Cooling Fan", "Welding Cable", "Electrode Holder", "Repair Service"] },
+        service: { title: "🔧 Service Voucher · ဝန်ဆောင်မှုဘောင်ချာ", items: ["Labour Charge", "Installation Service", "Maintenance Service", "Inspection Fee", "Transport Fee", "Other Service"] }
+      };
+      const config = configs[mode] || configs.solar;
+      const heading = document.getElementById("voucherHeading");
+      const options = document.getElementById("voucherItemOptions");
+      if (heading) heading.textContent = config.title;
+      if (options) {
+        options.replaceChildren();
+        config.items.forEach((item) => { const option = document.createElement("option"); option.value = item; options.appendChild(option); });
+      }
+    }
+    document.getElementById("voucherMode")?.addEventListener("change", updateVoucherMode);
+    updateVoucherMode();
     async function initVoucher() {
       const date = document.getElementById("voucherDate");
       if (date && !date.value) date.value = localVoucherDate();
