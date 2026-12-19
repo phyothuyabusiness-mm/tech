@@ -569,7 +569,6 @@ html{scroll-padding-top:145px}
       message.style.color = error ? "#b91c1c" : "#166534";
     }
 
-    function showDashboard(signedIn) {
     const OFFLINE_PIN_KEY = "pty-tech-offline-admin-v1";
     let offlineMode = false;
 
@@ -636,6 +635,7 @@ html{scroll-padding-top:145px}
       document.getElementById("offlinePin").value = "";
     });
 
+    function showDashboard(signedIn) {
       document.getElementById("menuToggle")?.classList.toggle("hidden", !signedIn);
       if (!signedIn) { document.getElementById("workspaceNav")?.classList.remove("is-open"); document.getElementById("menuBackdrop")?.classList.add("hidden"); document.body.style.overflow = ""; }
       loginSection.classList.toggle("hidden", signedIn);
