@@ -229,6 +229,38 @@ html{scroll-padding-top:145px}
         <p id="offlineCacheStatus" class="muted">ဒီစက်ထဲရှိ Offline မှတ်တမ်းကို စစ်ဆေးနေသည်...</p>
         <div id="offlineCachedJobs" style="overflow-x:auto"></div>
       </section>
+      <section class="card" style="margin:16px 0">
+        <h3>🧾 Offline Voucher ထုတ်ရန်</h3>
+        <p class="muted">Internet မရှိချိန်တွင်လည်း ဘောင်ချာဖြည့်၊ ဒီစက်ထဲသိမ်းပြီး Print ထုတ်နိုင်သည်။ Offline Voucher သည် Supabase Voucher History သို့ အလိုအလျောက်မတင်သေးပါ။</p>
+        <form id="offlineVoucherForm" class="grid">
+          <div><label for="ovNo">Voucher No.</label><input id="ovNo" required></div>
+          <div><label for="ovDate">Date</label><input id="ovDate" type="date" required></div>
+          <div><label for="ovCustomer">Customer Name *</label><input id="ovCustomer" required></div>
+          <div><label for="ovPhone">Phone</label><input id="ovPhone" type="tel"></div>
+          <div><label for="ovJob">Repair Job No.</label><input id="ovJob"></div>
+          <div><label for="ovTracking">Tracking Code</label><input id="ovTracking"></div>
+          <div><label for="ovDevice">Device / Model</label><input id="ovDevice"></div>
+          <div><label for="ovProblem">Problem</label><input id="ovProblem"></div>
+          <div><label for="ovItem">Item / Service *</label><input id="ovItem" required value="Repair Service"></div>
+          <div><label for="ovQty">Qty</label><input id="ovQty" type="number" min="1" step="1" value="1" required></div>
+          <div><label for="ovPrice">Unit Price (MMK)</label><input id="ovPrice" type="number" min="0" step="1" value="0" required></div>
+          <div><label>Total (MMK)</label><input id="ovTotal" readonly value="0"></div>
+          <div><button type="submit">💾 Offline Voucher သိမ်းမည်</button></div>
+          <div><button type="button" id="offlineVoucherPrint" class="secondary">🖨 Voucher Print ထုတ်ရန်</button></div>
+        </form>
+        <p id="offlineVoucherStatus" class="muted" role="status"></p>
+        <div id="offlineVoucherPaper" style="background:#fff;color:#14213d;padding:24px;margin-top:14px;border:1px solid #dbe4ef">
+          <div style="display:flex;justify-content:space-between;border-bottom:3px solid #0b2d5c;padding-bottom:12px">
+            <div><div style="font-size:26px;font-weight:900;color:#0b2d5c">PTY-TECH</div><div style="color:#1763d1;font-weight:700">Professional Welding &amp; Solar Solutions</div><div>REPAIR VOUCHER / ပြုပြင်စရိတ်ဘောင်ချာ</div></div>
+            <div style="text-align:right"><div>Voucher: <strong id="ovPrintNo">—</strong></div><div>Date: <span id="ovPrintDate">—</span></div></div>
+          </div>
+          <p>Customer: <strong id="ovPrintCustomer">—</strong> · Phone: <span id="ovPrintPhone">—</span></p>
+          <p>Job No: <span id="ovPrintJob">—</span> · Tracking: <span id="ovPrintTracking">—</span></p>
+          <p>Device: <span id="ovPrintDevice">—</span></p><p>Problem: <span id="ovPrintProblem">—</span></p>
+          <table style="width:100%;border-collapse:collapse;margin-top:18px"><thead><tr style="background:#0b2d5c;color:white"><th style="padding:10px;text-align:left">Item / Service</th><th style="padding:10px;text-align:right">Qty</th><th style="padding:10px;text-align:right">Unit Price</th><th style="padding:10px;text-align:right">Amount</th></tr></thead><tbody><tr><td id="ovPrintItem" style="padding:10px;border-bottom:1px solid #ddd">—</td><td id="ovPrintQty" style="padding:10px;text-align:right;border-bottom:1px solid #ddd">1</td><td id="ovPrintPrice" style="padding:10px;text-align:right;border-bottom:1px solid #ddd">0</td><td id="ovPrintAmount" style="padding:10px;text-align:right;border-bottom:1px solid #ddd">0</td></tr></tbody><tfoot><tr><td colspan="3" style="padding:12px;text-align:right;font-weight:800">TOTAL (MMK)</td><td id="ovPrintTotal" style="padding:12px;text-align:right;font-weight:900">0</td></tr></tfoot></table>
+          <div style="display:flex;justify-content:space-between;margin-top:50px"><span>Customer Signature</span><span>Authorized Signature</span></div><p style="text-align:center;margin-top:30px;color:#64748b">Thank you for choosing PTY-TECH · ကျေးဇူးတင်ပါသည်</p>
+        </div>
+      </section>
       <button id="offlineExit" class="secondary" type="button">Offline Logout</button>
     </section>
 
@@ -659,6 +691,47 @@ html{scroll-padding-top:145px}
       }
     }
 
+    function offlineVoucherSnapshot() {
+      const qty = Math.max(1, Number(document.getElementById("ovQty").value || 1));
+      const price = Math.max(0, Number(document.getElementById("ovPrice").value || 0));
+      return {voucher_no:document.getElementById("ovNo").value.trim(),voucher_date:document.getElementById("ovDate").value,customer_name:document.getElementById("ovCustomer").value.trim(),customer_phone:document.getElementById("ovPhone").value.trim(),job_no:document.getElementById("ovJob").value.trim(),tracking_code:document.getElementById("ovTracking").value.trim(),device:document.getElementById("ovDevice").value.trim(),problem:document.getElementById("ovProblem").value.trim(),items:[{item:document.getElementById("ovItem").value.trim(),qty,unit_price:price,amount:qty*price}],total:qty*price};
+    }
+    function renderOfflineVoucher() {
+      const v=offlineVoucherSnapshot(), money=n=>Number(n||0).toLocaleString("en-US");
+      document.getElementById("ovTotal").value=money(v.total);
+      const fields={ovPrintNo:v.voucher_no,ovPrintDate:v.voucher_date,ovPrintCustomer:v.customer_name,ovPrintPhone:v.customer_phone||"—",ovPrintJob:v.job_no||"—",ovPrintTracking:v.tracking_code||"—",ovPrintDevice:v.device||"—",ovPrintProblem:v.problem||"—",ovPrintItem:v.items[0].item,ovPrintQty:v.items[0].qty,ovPrintPrice:money(v.items[0].unit_price),ovPrintAmount:money(v.total),ovPrintTotal:money(v.total)};
+      for(const [id,value] of Object.entries(fields)) document.getElementById(id).textContent=value||"—";
+      return v;
+    }
+    function initOfflineVoucher() {
+      const date=document.getElementById("ovDate"),no=document.getElementById("ovNo");
+      if(!date.value) date.value=localVoucherDate();
+      if(!no.value) no.value="OFF-"+Date.now().toString().slice(-9);
+      renderOfflineVoucher();
+    }
+    ["ovNo","ovDate","ovCustomer","ovPhone","ovJob","ovTracking","ovDevice","ovProblem","ovItem","ovQty","ovPrice"].forEach(id=>document.getElementById(id).addEventListener("input",renderOfflineVoucher));
+    document.getElementById("offlineVoucherForm").addEventListener("submit",async event=>{
+      event.preventDefault();
+      const v=renderOfflineVoucher();
+      if(!v.customer_name||!v.items[0].item) return;
+      try {
+        const database=await openOfflineDB();
+        await new Promise((resolve,reject)=>{
+          const tx=database.transaction("snapshots","readwrite"),store=tx.objectStore("snapshots"),req=store.get("offline_vouchers");
+          req.onsuccess=()=>{const record=req.result||{id:"offline_vouchers",adminId:readOfflineCredential()?.userId,rows:[]};record.rows=Array.isArray(record.rows)?record.rows:[];const idx=record.rows.findIndex(x=>x.voucher_no===v.voucher_no);if(idx>=0)record.rows[idx]=v;else record.rows.unshift(v);record.syncedAt=new Date().toISOString();store.put(record);};
+          tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error("Voucher သိမ်းမရပါ။"));
+        });
+        database.close();
+        document.getElementById("offlineVoucherStatus").textContent="Voucher "+v.voucher_no+" ကို ဒီစက်ထဲ သိမ်းပြီးပါပြီ။ Print ထုတ်နိုင်ပါပြီ။";
+      } catch(error) { document.getElementById("offlineVoucherStatus").textContent="သိမ်းမရပါ: "+error.message; }
+    });
+    document.getElementById("offlineVoucherPrint").addEventListener("click",()=>{
+      renderOfflineVoucher();
+      const style=document.createElement("style");style.id="offlineVoucherPrintStyle";
+      style.textContent='@media print{body *{visibility:hidden!important}#offlineVoucherPaper,#offlineVoucherPaper *{visibility:visible!important}#offlineVoucherPaper{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:12mm!important;border:0!important}@page{size:A4;margin:8mm}}';
+      document.head.appendChild(style);window.print();style.remove();
+    });
+
     function showOfflineLogin() {
       loginSection.classList.remove("hidden");
       dashboard.classList.add("hidden");
@@ -701,6 +774,7 @@ html{scroll-padding-top:145px}
         document.getElementById("offlineWorkspace").classList.remove("hidden");
         document.getElementById("offlineIdentity").textContent = "အတည်ပြုထားသော Admin ID: " + String(credential.userId).slice(0,8) + "…";
         document.getElementById("offlineLoginForm").reset();
+        initOfflineVoucher();
         await renderOfflineJobs(credential.userId);
         showMessage("Offline Login အောင်မြင်ပါပြီ။ Cached Repair Jobs ကို Read-only ကြည့်နိုင်သည်။");
       } catch (error) { showMessage(error.message || "Offline Login မအောင်မြင်ပါ။", true); }
