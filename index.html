@@ -612,10 +612,9 @@ html{scroll-padding-top:145px}
     });
     document.getElementById("offlineLoginForm").addEventListener("submit", async event => {
       event.preventDefault();
-      if (navigator.onLine && !offlineFallbackAvailable) {
-        showMessage("Online Server ရရှိနိုင်ပါသည်။ ပုံမှန် Online Login ကို အသုံးပြုပါ။", true);
-        return;
-      }
+      // Offline PIN is a local-device access method. It may be used even
+      // when the browser reports online, because network reachability to
+      // Supabase is not guaranteed by navigator.onLine.
       const credential = readOfflineCredential();
       const pin = document.getElementById("offlinePin").value;
       if (!credential || credential.version !== 1 || !/^\d{6}$/.test(pin)) { showMessage("Offline PIN မမှန်ပါ သို့မဟုတ် Setup မရှိသေးပါ။", true); return; }
