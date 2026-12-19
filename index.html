@@ -212,8 +212,36 @@ html{scroll-padding-top:145px}
       </form>
     </section>
 
+    <section id="dashboard"      </form>
+      <form id="offlineLoginForm" class="hidden" style="margin-top:18px">
+        <label for="offlinePin">Offline Admin PIN · ၆ လုံး</label>
+        <input id="offlinePin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="••••••" required>
+        <button type="submit">Offline Login ဝင်မည်</button>
+        <p class="muted">ဒီစက်တွင် Online Admin အဖြစ် အတည်ပြုပြီး PIN သတ်မှတ်ထားသူသာ ဝင်နိုင်သည်။</p>
+      </form>
+    </section>
+
+    <section id="offlineWorkspace" class="card hidden" style="max-width:760px;margin:7vh auto">
+      <span class="view-eyebrow">OFFLINE ACCESS</span>
+      <h3>PTY-TECH · Offline Mode</h3>
+      <p>ဒီစက်၏ အတည်ပြုပြီးသား Admin အဖြစ် Offline ဝင်ရောက်ထားသည်။</p>
+      <div class="module-note">လက်ရှိအဆင့်တွင် Offline Login သာ အသုံးပြုနိုင်သည်။ Repair Jobs / Customer Data ကို Offline ကြည့်ခြင်း၊ အသစ်သိမ်းခြင်း၊ ပြင်ဆင်ခြင်း မဖွင့်ရသေးပါ။ Online ပြန်ချိတ်ပြီး ပုံမှန် Login ဝင်ပါ။</div>
+      <p id="offlineIdentity" class="muted"></p>
+      <button id="offlineExit" class="secondary" type="button">Offline Logout</button>
+    </section>
+
     <section id="dashboard" class="hidden">
-      <div class="card" id="overviewHero">
+      <div class="card" id="overviewHero">      <section class="card" id="offlinePinSetup" style="margin:0 0 18px">
+        <h3>🔐 Offline Admin PIN Setup</h3>
+        <p class="muted">ဒီစက်တွင် အရင်အတည်ပြုထားသော Admin တစ်ဦးအတွက် ၆ လုံး PIN သတ်မှတ်ပါ။ PIN ကို သိမ်းမထားဘဲ PBKDF2 ဖြင့် hash လုပ်ထားမည်။</p>
+        <form id="offlinePinSetupForm" class="grid">
+          <div><label for="newOfflinePin">PIN အသစ် (၆ လုံး)</label><input id="newOfflinePin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" required></div>
+          <div><label for="confirmOfflinePin">PIN ထပ်မံရိုက်ပါ</label><input id="confirmOfflinePin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" required></div>
+          <div><button type="submit">Offline PIN သိမ်းမည်</button></div>
+        </form>
+        <p id="offlinePinSetupStatus" class="muted" role="status"></p>
+      </section>
+
         <span class="view-eyebrow">OVERVIEW</span><h3>Admin Dashboard</h3>
         <p>PTY-TECH Repair Job Management</p>
         <button id="logout" class="secondary" type="button">
@@ -542,6 +570,72 @@ html{scroll-padding-top:145px}
     }
 
     function showDashboard(signedIn) {
+    const OFFLINE_PIN_KEY = "pty-tech-offline-admin-v1";
+    let offlineMode = false;
+
+    function bytesToHex(bytes) {
+      return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    function hexToBytes(hex) {
+      return new Uint8Array((hex.match(/.{2}/g) || []).map(x => parseInt(x, 16)));
+    }
+    async function deriveOfflinePinHash(pin, saltHex) {
+      if (!window.crypto?.subtle) throw new Error("ဒီ Browser တွင် Secure Crypto မရနိုင်ပါ။ HTTPS ဖြင့်ဖွင့်ပါ။");
+      const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveBits"]);
+      return bytesToHex(await crypto.subtle.deriveBits({name:"PBKDF2",salt:hexToBytes(saltHex),iterations:310000,hash:"SHA-256"},material,256));
+    }
+    function readOfflineCredential() {
+      try { return JSON.parse(localStorage.getItem(OFFLINE_PIN_KEY) || "null"); } catch (_) { return null; }
+    }
+    function showOfflineLogin() {
+      loginSection.classList.remove("hidden");
+      dashboard.classList.add("hidden");
+      document.getElementById("offlineWorkspace").classList.add("hidden");
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("offlineLoginForm").classList.remove("hidden");
+      showMessage("Offline ဖြစ်နေသည်။ ဒီစက်တွင် ယခင်က အတည်ပြုထားသော Admin PIN ဖြင့် ဝင်ပါ။");
+    }
+    document.getElementById("offlinePinSetupForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!navigator.onLine || !currentUserId) { showMessage("Online Admin Login အောင်မြင်ပြီးမှ PIN သတ်မှတ်နိုင်သည်။", true); return; }
+      const pin = document.getElementById("newOfflinePin").value;
+      const confirmPin = document.getElementById("confirmOfflinePin").value;
+      if (!/^\d{6}$/.test(pin)) { showMessage("PIN ကို ဂဏန်း ၆ လုံးတိတိ ထည့်ပါ။", true); return; }
+      if (pin !== confirmPin) { showMessage("PIN နှစ်ခု မတူပါ။ ပြန်စစ်ပါ။", true); return; }
+      try {
+        const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+        const hash = await deriveOfflinePinHash(pin, salt);
+        localStorage.setItem(OFFLINE_PIN_KEY, JSON.stringify({version:1,userId:currentUserId,salt,hash,createdAt:new Date().toISOString()}));
+        event.currentTarget.reset();
+        document.getElementById("offlinePinSetupStatus").textContent = "Offline PIN ဒီစက်တွင် သတ်မှတ်ပြီးပါပြီ။";
+        showMessage("Offline Admin PIN ကို ဒီစက်တွင် သိမ်းဆည်းပြီးပါပြီ။");
+      } catch (error) { showMessage("PIN သိမ်းမရပါ: "+error.message,true); }
+    });
+    document.getElementById("offlineLoginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (navigator.onLine) { showMessage("Internet ရှိနေပါသည်။ ပုံမှန် Online Login ကို အသုံးပြုပါ။", true); return; }
+      const credential = readOfflineCredential();
+      const pin = document.getElementById("offlinePin").value;
+      if (!credential || credential.version !== 1 || !/^\d{6}$/.test(pin)) { showMessage("Offline PIN မမှန်ပါ သို့မဟုတ် Setup မရှိသေးပါ။", true); return; }
+      try {
+        const hash = await deriveOfflinePinHash(pin, credential.salt);
+        if (hash !== credential.hash) throw new Error("PIN မှားနေပါသည်။");
+        offlineMode = true;
+        loginSection.classList.add("hidden");
+        dashboard.classList.add("hidden");
+        document.getElementById("offlineWorkspace").classList.remove("hidden");
+        document.getElementById("offlineIdentity").textContent = "အတည်ပြုထားသော Admin ID: " + String(credential.userId).slice(0,8) + "…";
+        document.getElementById("offlineLoginForm").reset();
+        showMessage("Offline Login အောင်မြင်ပါပြီ။ Restricted Offline Mode ဖြစ်သည်။");
+      } catch (error) { showMessage(error.message || "Offline Login မအောင်မြင်ပါ။", true); }
+    });
+    document.getElementById("offlineExit").addEventListener("click", () => {
+      offlineMode = false;
+      document.getElementById("offlineWorkspace").classList.add("hidden");
+      showOfflineLogin();
+      document.getElementById("offlinePin").value = "";
+    });
+
       document.getElementById("menuToggle")?.classList.toggle("hidden", !signedIn);
       if (!signedIn) { document.getElementById("workspaceNav")?.classList.remove("is-open"); document.getElementById("menuBackdrop")?.classList.add("hidden"); document.body.style.overflow = ""; }
       loginSection.classList.toggle("hidden", signedIn);
@@ -1057,6 +1151,10 @@ html{scroll-padding-top:145px}
 
       currentUserId = user.id;
       showDashboard(true);
+      const savedOffline = readOfflineCredential();
+      const setupCard = document.getElementById("offlinePinSetup");
+      setupCard.classList.toggle("hidden", !!(savedOffline && savedOffline.userId === user.id));
+
       await loadJobs();
       await loadStatusHistory();
 
@@ -1808,6 +1906,10 @@ html{scroll-padding-top:145px}
       .addEventListener("submit", async (event) => {
         event.preventDefault();
 
+        if (!navigator.onLine) {
+          showMessage("Internet မရှိပါ။ Offline PIN ဖြင့် ဝင်ပါ။", true);
+          return;
+        }
         if (!db) {
           showMessage("Supabase ချိတ်ဆက်မှု မပြည့်စုံပါ။", true);
           return;
@@ -1989,6 +2091,18 @@ html{scroll-padding-top:145px}
 
     async function start() {
       try {
+        if (!navigator.onLine) {
+          const saved = readOfflineCredential();
+          if (saved && saved.version === 1 && saved.userId) showOfflineLogin();
+          else {
+            showDashboard(false);
+            document.getElementById("loginForm").classList.add("hidden");
+            showMessage("Offline PIN Setup မရှိသေးပါ။ Internet ပြန်ချိတ်ပြီး Admin Login ဝင်ကာ PIN သတ်မှတ်ပါ။", true);
+          }
+          return;
+        }
+        document.getElementById("loginForm").classList.remove("hidden");
+        document.getElementById("offlineLoginForm").classList.add("hidden");
         if (
           !SUPABASE_URL.startsWith("https://") ||
           SUPABASE_URL.includes("YOUR_SUPABASE") ||
