@@ -1927,21 +1927,33 @@ html{scroll-padding-top:145px}
           const password =
             document.getElementById("password").value;
 
-          const { error } = await db.auth.signInWithPassword({
-            email,
-            password
-          });
-
-          if (error) throw error;
-
-          await checkAdmin();
+          const loginTask = (async () => {
+            const { error } = await db.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            await checkAdmin();
+          })();
+          let timeoutId;
+          try {
+            await Promise.race([
+              loginTask,
+              new Promise((_, reject) => {
+                timeoutId = setTimeout(() => reject(new Error("Server တုံ့ပြန်မှု မရှိပါ။ Internet / Supabase ချိတ်ဆက်မှုကို စစ်ပါ။")), 12000);
+              })
+            ]);
+          } finally {
+            clearTimeout(timeoutId);
+          }
           showMessage("Login အောင်မြင်ပါပြီ။");
 
         } catch (error) {
-          showMessage(
-            "Login မအောင်မြင်ပါ: " + error.message,
-            true
-          );
+          const saved = readOfflineCredential();
+          const networkFailure = /fetch|network|server တုံ့ပြန်မှု/i.test(String(error.message || error));
+          if (networkFailure && saved && saved.version === 1 && saved.userId) {
+            showOfflineLogin();
+            showMessage("Server ကို မချိတ်ဆက်နိုင်ပါ။ Offline Admin PIN ဖြင့် ဝင်ပါ။", true);
+          } else {
+            showMessage("Login မအောင်မြင်ပါ: " + error.message, true);
+          }
         } finally {
           setButtonBusy(button, false);
         }
