@@ -137,6 +137,33 @@ tbody tr:hover{background:#f4f7ff}
 @media(max-width:560px){.workspace-nav{display:flex;grid-template-columns:none}.menu-toggle{padding:9px 11px}.header-pill{display:none}header{gap:10px}.brand-lockup{gap:8px}.brand-mark{flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){.workspace-nav{transition:none}}
 
+
+/* Persistent horizontal workspace menu bar */
+#menuToggle,#menuClose,#menuBackdrop{display:none!important}
+.workspace-nav{
+  position:sticky;top:72px;left:auto;bottom:auto;z-index:50;
+  width:100%;margin:0 0 20px;padding:8px;
+  display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:7px;
+  overflow-x:auto;overflow-y:hidden;
+  background:#fffffff2;border:1px solid #dfe5f0;border-radius:16px;
+  box-shadow:0 8px 26px #14213d12;backdrop-filter:blur(20px);
+  transform:none;transition:none;scrollbar-width:thin;
+}
+.workspace-nav .sidebar-heading{display:none}
+.workspace-nav a{
+  flex:0 0 auto;white-space:nowrap;display:flex;align-items:center;
+  color:#52617a;border:1px solid transparent;background:transparent;
+  border-radius:11px;padding:11px 13px;font-size:12px;text-align:center;
+}
+.workspace-nav a:hover,.workspace-nav a:focus{border-color:#e1e7ff;color:#304bd3;background:#f0f3ff}
+.workspace-nav a.is-active{background:#edf1ff;border-color:#dbe2ff;color:#344ed0;font-weight:800}
+html{scroll-padding-top:145px}
+@media(max-width:560px){
+  .workspace-nav{top:62px;margin-bottom:14px;padding:6px;border-radius:13px;gap:5px}
+  .workspace-nav a{padding:10px 11px;font-size:11px}
+  html{scroll-padding-top:125px}
+}
+
   </style>
 </head>
 
