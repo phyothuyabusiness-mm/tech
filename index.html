@@ -594,6 +594,7 @@ html{scroll-padding-top:145px}
     }
     document.getElementById("offlinePinSetupForm").addEventListener("submit", async event => {
       event.preventDefault();
+      const setupForm = event.currentTarget;
       if (!navigator.onLine || !currentUserId) { showMessage("Online Admin Login အောင်မြင်ပြီးမှ PIN သတ်မှတ်နိုင်သည်။", true); return; }
       const pin = document.getElementById("newOfflinePin").value;
       const confirmPin = document.getElementById("confirmOfflinePin").value;
@@ -603,7 +604,7 @@ html{scroll-padding-top:145px}
         const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
         const hash = await deriveOfflinePinHash(pin, salt);
         localStorage.setItem(OFFLINE_PIN_KEY, JSON.stringify({version:1,userId:currentUserId,salt,hash,createdAt:new Date().toISOString()}));
-        event.currentTarget.reset();
+        setupForm.reset();
         document.getElementById("offlinePinSetupStatus").textContent = "Offline PIN ဒီစက်တွင် သတ်မှတ်ပြီးပါပြီ။";
         showMessage("Offline Admin PIN ကို ဒီစက်တွင် သိမ်းဆည်းပြီးပါပြီ။");
       } catch (error) { showMessage("PIN သိမ်းမရပါ: "+error.message,true); }
