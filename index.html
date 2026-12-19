@@ -2149,11 +2149,20 @@ html{scroll-padding-top:145px}
         authSubscription = data.subscription;
 
       } catch (error) {
-        showDashboard(false);
-        showMessage(
-          "စတင်ဖွင့်ရာတွင် Error ဖြစ်နေသည်: " + error.message,
-          true
-        );
+        // navigator.onLine can remain true when Wi-Fi is connected but the
+        // internet/Supabase endpoint cannot be reached. Fall back to the
+        // previously verified local Admin PIN instead of blocking startup.
+        const saved = readOfflineCredential();
+        if (saved && saved.version === 1 && saved.userId) {
+          showOfflineLogin();
+          showMessage("Server ချိတ်ဆက်မရပါ။ ဒီစက်၏ Offline Admin PIN ဖြင့် ဝင်နိုင်သည်။", true);
+        } else {
+          showDashboard(false);
+          showMessage(
+            "စတင်ဖွင့်ရာတွင် Error ဖြစ်နေသည်: " + error.message,
+            true
+          );
+        }
       }
     }
 
