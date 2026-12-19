@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "PTY-TECH Repair Management",
+  "short_name": "PTY-TECH",
+  "description": "PTY-TECH Welding, Solar and Repair Job Management",
+  "lang": "my",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080d18",
+  "theme_color": "#10264a",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
