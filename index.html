@@ -557,7 +557,7 @@ tbody tr:hover{background:#f4f7ff}
       const n = body.children.length + 1;
       voucherRowCount = n;
       const tr = document.createElement("tr");
-      tr.innerHTML = '<td style="padding:5px;text-align:center;border-bottom:1px solid #e2e8f0">'+n+'</td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input aria-label="Item '+n+'" placeholder="Item / Service" style="width:100%;min-width:150px;color:#14213d;background:#fff;border:1px solid #cbd5e1"></td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input class="vqty" type="number" min="0" step="1" value="1" style="width:70px;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input class="vprice" type="number" min="0" step="1" value="0" style="width:125px;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td class="vamount" style="padding:10px;text-align:right;border-bottom:1px solid #e2e8f0">0</td><td class="no-print" style="padding:5px"><button type="button" class="secondary vremove" aria-label="Remove item">×</button></td>';
+      tr.innerHTML = '<td style="padding:5px;text-align:center;border-bottom:1px solid #e2e8f0">'+n+'</td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input aria-label="Item '+n+'" placeholder="Item / Service" style="width:100%;min-width:150px;color:#14213d;background:#fff;border:1px solid #cbd5e1"></td><td style="padding:5px;text-align:right;border-bottom:1px solid #e2e8f0"><input class="vqty" type="number" min="0" step="1" value="1" style="display:block;width:70px;margin-left:auto;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td style="padding:5px;text-align:right;border-bottom:1px solid #e2e8f0"><input class="vprice" type="number" min="0" step="1" value="0" style="display:block;width:125px;margin-left:auto;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td class="vamount" style="padding:10px;text-align:right;border-bottom:1px solid #e2e8f0">0</td><td class="no-print" style="padding:5px"><button type="button" class="secondary vremove" aria-label="Remove item">×</button></td>';
       body.appendChild(tr);
       tr.querySelectorAll(".vqty,.vprice").forEach(input => input.addEventListener("input", calculateVoucher));
       tr.querySelector(".vremove").addEventListener("click", () => {
@@ -819,7 +819,7 @@ tbody tr:hover{background:#f4f7ff}
         });
         if (!window.html2canvas) await loadScript("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js");
         if (!window.jspdf?.jsPDF) await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
-        const canvas = await window.html2canvas(area, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
+        const canvas = await window.html2canvas(area, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, onclone: (clonedDoc) => { clonedDoc.querySelectorAll("#voucherPrintArea .no-print").forEach((el) => { el.style.display = "none"; }); const rows = clonedDoc.querySelectorAll("#voucherPrintArea #voucherItems tr"); rows.forEach((row) => { const qty = row.querySelector(".vqty"); const price = row.querySelector(".vprice"); if (qty) { qty.style.display = "block"; qty.style.marginLeft = "auto"; qty.style.textAlign = "right"; } if (price) { price.style.display = "block"; price.style.marginLeft = "auto"; price.style.textAlign = "right"; } }); } });
         const pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
         const margin = 8;
         const pageW = pdf.internal.pageSize.getWidth() - margin * 2;
@@ -850,7 +850,7 @@ tbody tr:hover{background:#f4f7ff}
             document.head.appendChild(script);
           });
         }
-        const canvas = await window.html2canvas(area, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, onclone: (clonedDoc) => { clonedDoc.querySelectorAll("#voucherPrintArea .no-print").forEach((el) => { el.style.display = "none"; }); }});
+        const canvas = await window.html2canvas(area, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, onclone: (clonedDoc) => { clonedDoc.querySelectorAll("#voucherPrintArea .no-print").forEach((el) => { el.style.display = "none"; }); const rows = clonedDoc.querySelectorAll("#voucherPrintArea #voucherItems tr"); rows.forEach((row) => { const qty = row.querySelector(".vqty"); const price = row.querySelector(".vprice"); if (qty) { qty.style.display = "block"; qty.style.marginLeft = "auto"; qty.style.textAlign = "right"; } if (price) { price.style.display = "block"; price.style.marginLeft = "auto"; price.style.textAlign = "right"; } }); }});
         const link = document.createElement("a");
         const voucherNo = (document.getElementById("voucherNumber")?.value || "PTY-TECH-Voucher").replace(/[^a-z0-9_-]/gi, "_");
         link.download = voucherNo + ".png";
