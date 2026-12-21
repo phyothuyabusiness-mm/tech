@@ -475,7 +475,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
         <p id="offlineVoucherStatus" class="muted" role="status"></p>
         <div id="offlineVoucherPaper" style="background:#fff;color:#14213d;padding:24px;margin-top:14px;border:1px solid #dbe4ef">
           <div style="display:flex;justify-content:space-between;border-bottom:3px solid #0b2d5c;padding-bottom:12px">
-            <div><div style="font-size:26px;font-weight:900;color:#0b2d5c">PTY-TECH</div><div style="color:#1763d1;font-weight:700">Professional Welding &amp; Solar Solutions</div><div>REPAIR VOUCHER / ပြုပြင်စရိတ်ဘောင်ချာ</div></div>
+            <div><div style="font-size:26px;font-weight:900;color:#0b2d5c">PTY-TECH</div><div style="color:#1763d1;font-weight:700">Professional Welding &amp; Solar Solutions</div><div>INVOICE / VOUCHER · ပြေစာ / ဘောင်ချာ</div></div>
             <div style="text-align:right"><div>Voucher: <strong id="ovPrintNo">—</strong></div><div>Date: <span id="ovPrintDate">—</span></div></div>
           </div>
           <p>Customer: <strong id="ovPrintCustomer">—</strong> · Phone: <span id="ovPrintPhone">—</span></p>
@@ -630,6 +630,12 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
           </div>
           <datalist id="voucherItemOptions"></datalist>
           <div id="voucherCustomerDetails" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:-6px 0 18px;padding:14px;background:#f1f5f9;border:1px solid #dbe4ef;border-radius:10px;color:#334155"><div><strong>Phone:</strong> <span id="voucherPhone">—</span></div><div><strong>Address:</strong> <span id="voucherAddress">—</span></div><div><strong>Device:</strong> <span id="voucherDevice">—</span></div><div><strong>Problem:</strong> <span id="voucherProblem">—</span></div></div>
+          <section id="voucherPaymentPanel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:0 0 18px;padding:18px;background:#f8faff;border:1px solid #dbe4ef;border-radius:14px;color:#14213d">
+            <div><label for="voucherPaidAmount" style="display:block;font-weight:700;color:#334155">ကြိုပေးငွေ · Advance Payment (MMK)</label><input id="voucherPaidAmount" type="number" min="0" step="1" value="0" inputmode="numeric" style="width:100%;margin-top:7px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#14213d"></div>
+            <div><label for="voucherPaymentMethod" style="display:block;font-weight:700;color:#334155">ငွေပေးချေမှုနည်းလမ်း · Payment Method</label><select id="voucherPaymentMethod" style="width:100%;margin-top:7px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#14213d"><option value="cash">Cash · ငွေသား</option><option value="kpay">KPay · KBZPay</option><option value="wavepay">WavePay</option><option value="bank">Bank Transfer · ဘဏ်လွှဲ</option><option value="other">Other · အခြား</option></select></div>
+            <div><div style="font-size:12px;color:#64748b">ပေးပြီးငွေ · Paid</div><strong id="voucherPaidDisplay" style="display:block;font-size:20px;margin-top:6px">0 Ks</strong></div>
+            <div><div style="font-size:12px;color:#64748b">ကျန်ငွေ · Balance Due</div><strong id="voucherBalanceDisplay" style="display:block;font-size:22px;margin-top:6px;color:#b45309">0 Ks</strong><span id="voucherPaymentStatus" style="display:inline-block;margin-top:6px;padding:4px 9px;border-radius:99px;background:#fff1d6;color:#92400e;font-size:11px;font-weight:700">UNPAID · မပေးရသေး</span></div>
+          </section>
           <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:570px;color:#14213d"><thead><tr style="background:#0b2d5c;color:#fff"><th style="padding:11px;text-align:center">No</th><th style="padding:11px;text-align:left">Item</th><th style="padding:11px;text-align:right">Qty</th><th style="padding:11px;text-align:right">Unit Price (MMK)</th><th style="padding:11px;text-align:right">Amount (MMK)</th><th class="no-print" style="padding:8px"></th></tr></thead><tbody id="voucherItems"></tbody><tfoot><tr><td colspan="4" style="padding:14px;text-align:right;font-weight:800;border-top:2px solid #0b2d5c">TOTAL (MMK)</td><td id="voucherTotal" style="padding:14px;text-align:right;font-weight:900;border-top:2px solid #0b2d5c">0</td><td class="no-print"></td></tr></tfoot></table></div>
           <div style="display:flex;justify-content:space-between;gap:24px;margin-top:42px;flex-wrap:wrap"><div style="min-width:180px;border-top:1px solid #94a3b8;padding-top:8px">Customer Signature</div><div style="min-width:180px;border-top:1px solid #94a3b8;padding-top:8px;text-align:right">Authorized Signature</div></div>
           <p style="text-align:center;color:#64748b;font-size:12px;margin:26px 0 0">Thank you for choosing PTY-TECH · ကျေးဇူးတင်ပါသည်</p>
@@ -641,7 +647,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
         <p class="muted">ဘောင်ချာနံပါတ်၊ Customer အမည်၊ ဖုန်းနံပါတ်၊ Job No. ဖြင့် ရှာဖွေပြီး ပြန်ဖွင့်/ပြန်ထုတ်နိုင်သည်။</p>
         <label for="voucherHistorySearch">ဘောင်ချာမှတ်တမ်း ရှာရန်</label><input id="voucherHistorySearch" type="search" placeholder="Voucher No, Customer, Phone, Job No..." autocomplete="off">
         <p id="voucherHistoryCount" class="muted">မှတ်တမ်းဖတ်ရန် အသင့်</p>
-        <div class="table-wrap"><table style="min-width:850px"><thead><tr><th>Voucher No.</th><th>ရက်စွဲ</th><th>Customer</th><th>ဖုန်း</th><th>Job No.</th><th>Total (MMK)</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="voucherHistoryRows"><tr><td colspan="7">မှတ်တမ်းဖတ်ရန် အသင့်</td></tr></tbody></table></div>
+        <div class="table-wrap"><table style="min-width:850px"><thead><tr><th>Voucher No.</th><th>ရက်စွဲ</th><th>Customer</th><th>ဖုန်း</th><th>Job No.</th><th>Total (MMK)</th><th>Paid</th><th>Balance</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="voucherHistoryRows"><tr><td colspan="7">မှတ်တမ်းဖတ်ရန် အသင့်</td></tr></tbody></table></div>
       </div>
 
       <div class="card" id="recycleBinModule">
@@ -1121,6 +1127,20 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
         tr.querySelector(".vamount").textContent = formatVoucherMoney(amount);
       });
       document.getElementById("voucherTotal").textContent = formatVoucherMoney(total);
+      const paidInput=document.getElementById("voucherPaidAmount");
+      const paid=Math.max(0,Number(paidInput?.value||0));
+      const balance=Math.max(0,total-paid);
+      const paidDisplay=document.getElementById("voucherPaidDisplay");
+      const balanceDisplay=document.getElementById("voucherBalanceDisplay");
+      const status=document.getElementById("voucherPaymentStatus");
+      if(paidDisplay)paidDisplay.textContent=formatVoucherMoney(Math.min(paid,total))+" Ks";
+      if(balanceDisplay)balanceDisplay.textContent=formatVoucherMoney(balance)+" Ks";
+      if(status){
+        const label=total<=0?"UNPAID · မပေးရသေး":paid<=0?"UNPAID · မပေးရသေး":paid>=total?"PAID · ငွေအပြည့်ရရှိ": "PARTIAL · တစ်စိတ်တစ်ပိုင်း";
+        status.textContent=label;
+        status.style.background=balance===0&&total>0?"#dcfce7":paid>0?"#fff1d6":"#eef2f7";
+        status.style.color=balance===0&&total>0?"#166534":paid>0?"#92400e":"#475569";
+      }
     }
     let voucherJobsCache = [];
     function setVoucherCustomer(job) {
@@ -1169,6 +1189,8 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
       document.getElementById("voucherCustomer").value = "";
       document.getElementById("voucherJobNo").value = "";
       document.getElementById("voucherTracking").value = "";
+      document.getElementById("voucherPaidAmount").value = "0";
+      document.getElementById("voucherPaymentMethod").value = "cash";
       ["voucherPhone", "voucherAddress", "voucherDevice", "voucherProblem"].forEach(id => {
         document.getElementById(id).textContent = "—";
       });
@@ -1195,6 +1217,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
         config.items.forEach((item) => { const option = document.createElement("option"); option.value = item; options.appendChild(option); });
       }
     }
+    document.getElementById("voucherPaidAmount")?.addEventListener("input", calculateVoucher);
     document.getElementById("voucherMode")?.addEventListener("change", updateVoucherMode);
     updateVoucherMode();
     async function initVoucher() {
@@ -1246,7 +1269,9 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
         device: document.getElementById("voucherDevice").textContent === "—" ? "" : document.getElementById("voucherDevice").textContent,
         problem: document.getElementById("voucherProblem").textContent === "—" ? "" : document.getElementById("voucherProblem").textContent,
         items,
-        total: items.reduce((sum,item) => sum + item.amount, 0)
+        total: items.reduce((sum,item) => sum + item.amount, 0),
+        paid_amount: Math.max(0, Number(document.getElementById("voucherPaidAmount")?.value || 0)),
+        payment_method: document.getElementById("voucherPaymentMethod")?.value || "cash"
       };
     }
     async function persistVoucherToHistory() {
@@ -1265,7 +1290,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
         voucher_no:v.voucher_no, voucher_date:v.voucher_date, customer_name:v.customer_name,
         customer_phone:v.customer_phone, customer_address:v.customer_address,
         repair_job_no:v.job_no ? Number(v.job_no) : null, repair_job_id:v.job_id, tracking_code:v.tracking_code,
-        device:v.device, problem:v.problem, items:v.items, total_amount:v.total, created_by:currentUserId
+        device:v.device, problem:v.problem, items:v.items, total_amount:v.total, paid_amount:Math.min(v.paid_amount,v.total), payment_method:v.payment_method, created_by:currentUserId
       });
       if (error) throw error;
       await loadVoucherHistory();
@@ -1289,10 +1314,10 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
       const filtered = rows.filter(v => [v.voucher_no,v.customer_name,v.customer_phone,v.repair_job_no,v.tracking_code].some(x => String(x ?? "").toLowerCase().includes(query)));
       body.replaceChildren();
       count.textContent = "ဘောင်ချာ " + filtered.length + " ခု" + (query ? " · ရှာဖွေမှုရလဒ်" : "");
-      if (!filtered.length) { const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.textContent=query?"ရှာဖွေမှုနှင့် ကိုက်ညီသော ဘောင်ချာမရှိပါ။":"ဘောင်ချာမှတ်တမ်း မရှိသေးပါ။";tr.appendChild(td);body.appendChild(tr);return; }
+      if (!filtered.length) { const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=9;td.textContent=query?"ရှာဖွေမှုနှင့် ကိုက်ညီသော ဘောင်ချာမရှိပါ။":"ဘောင်ချာမှတ်တမ်း မရှိသေးပါ။";tr.appendChild(td);body.appendChild(tr);return; }
       for (const v of filtered) {
         const tr=document.createElement("tr");
-        [v.voucher_no,formatDate(v.voucher_date),v.customer_name,v.customer_phone||"—",v.repair_job_no??"—",formatMMK(v.total_amount)].forEach(value=>{const td=document.createElement("td");td.textContent=String(value??"—");tr.appendChild(td);});
+        [v.voucher_no,formatDate(v.voucher_date),v.customer_name,v.customer_phone||"—",v.repair_job_no??"—",formatMMK(v.total_amount),formatMMK(v.paid_amount||0),formatMMK(Math.max(0,Number(v.total_amount||0)-Number(v.paid_amount||0)))].forEach(value=>{const td=document.createElement("td");td.textContent=String(value??"—");tr.appendChild(td);});
         const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent="ကြည့် / ပြန်ထုတ်";btn.addEventListener("click",()=>openSavedVoucher(v));td.appendChild(btn);
         const del=document.createElement("button");del.type="button";del.className="danger";del.style.marginLeft="6px";del.textContent="🗑 ဖျက်ရန်";
         del.addEventListener("click",async()=>{if(!window.confirm("Voucher "+v.voucher_no+" ကို Recycle Bin ထဲ ရွှေ့မလား?"))return;setButtonBusy(del,true,"ရွှေ့နေသည်...");try{await moveToRecycleBin("voucher",v.id,v,v.voucher_no);const {error}=await db.from("repair_vouchers").delete().eq("id",v.id);if(error)throw error;showMessage("Voucher ကို Recycle Bin ထဲ ရွှေ့ပြီးပါပြီ။");await loadVoucherHistory();}catch(e){showMessage("Voucher ဖျက်မရပါ: "+e.message,true);}finally{setButtonBusy(del,false);}});
@@ -1339,6 +1364,8 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
       document.getElementById("voucherCustomer").value=v.customer_name||"";
       document.getElementById("voucherJobNo").value=v.repair_job_no==null?"":String(v.repair_job_no);
       document.getElementById("voucherTracking").value=v.tracking_code||"";
+      document.getElementById("voucherPaidAmount").value=Number(v.paid_amount||0);
+      document.getElementById("voucherPaymentMethod").value=v.payment_method||"cash";
       document.getElementById("voucherPhone").textContent=v.customer_phone||"—";
       document.getElementById("voucherAddress").textContent=v.customer_address||"—";
       document.getElementById("voucherDevice").textContent=v.device||"—";
