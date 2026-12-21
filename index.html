@@ -1131,22 +1131,40 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
     });
 
 
-    // Overview Quick Actions: editable and persisted per browser.
+    // Overview Quick Actions: use the dashboard's real view router.
     const QUICK_ACTIONS_KEY = "pty-tech-overview-quick-actions-v1";
     const QUICK_ACTION_DEFAULTS = [
       {id:"new-job",label:"New Job",icon:"＋",target:"jobForm"},
-      {id:"voucher",label:"Voucher",icon:"▤",target:"voucherModule"},
-      {id:"expense",label:"Expense",icon:"₭",target:"financeModule"},
-      {id:"inventory",label:"Inventory",icon:"▣",target:"inventoryModule"},
-      {id:"customers",label:"Customers",icon:"♙",target:"customersModule"},
-      {id:"reports",label:"Reports",icon:"▥",target:"reportsModule"}
+      {id:"voucher",label:"Voucher",icon:"▤",target:"voucher"},
+      {id:"expense",label:"Expense",icon:"₭",target:"finance"},
+      {id:"inventory",label:"Inventory",icon:"▣",target:"inventory"},
+      {id:"customers",label:"Customers",icon:"♙",target:"customers"},
+      {id:"reports",label:"Reports",icon:"▥",target:"reports"}
+    ];
+    const QUICK_ACTION_TARGETS = [
+      ["jobForm","New / Edit Job"],["jobs","Repair Jobs"],["history","Status History"],
+      ["customers","Customers"],["inventory","Inventory"],["reports","Reports"],
+      ["finance","Payments & Expenses"],["voucher","New Voucher"],
+      ["voucherHistory","Voucher History"],["recycleBin","Recycle Bin"]
     ];
     let quickActionsDraft = [];
     function readQuickActions(){
-      try{
+      try {
         const saved=JSON.parse(localStorage.getItem(QUICK_ACTIONS_KEY)||"null");
-        return Array.isArray(saved)&&saved.length?saved:QUICK_ACTION_DEFAULTS.map(x=>({...x}));
-      }catch(_){return QUICK_ACTION_DEFAULTS.map(x=>({...x}));}
+        if(Array.isArray(saved)) return saved.filter(x=>x&&typeof x.label==="string"&&QUICK_ACTION_TARGETS.some(t=>t[0]===x.target));
+      } catch(_) {}
+      return QUICK_ACTION_DEFAULTS.map(x=>({...x}));
+    }
+    function runQuickAction(target){
+      if(!QUICK_ACTION_TARGETS.some(item=>item[0]===target)) return;
+      showDashboardView(target);
+      if(target==="customers") loadCustomers();
+      if(target==="inventory") loadInventory();
+      if(target==="finance") loadFinance();
+      if(target==="voucher"){startNewVoucher();initVoucher();}
+      if(target==="voucherHistory") loadVoucherHistory();
+      if(target==="recycleBin") loadRecycleBin();
+      setMenuOpen(false);
     }
     function renderQuickActions(){
       const host=document.getElementById("quickActionButtons"); if(!host)return;
@@ -1156,25 +1174,20 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
         const icon=document.createElement("span");icon.className="qa-icon";icon.textContent=item.icon||"•";
         const label=document.createElement("span");label.textContent=item.label;
         b.append(icon,label);
-        b.addEventListener("click",()=>{
-          const target=document.getElementById(item.target);
-          if(target){target.scrollIntoView({behavior:"smooth",block:"start"});return;}
-          const link=document.querySelector('.workspace-nav a[href="#'+CSS.escape(item.target)+'"]');
-          if(link)link.click();
-        });
+        b.addEventListener("click",()=>runQuickAction(item.target));
         host.append(b);
       });
     }
     function renderQuickActionEditor(){
       const host=document.getElementById("quickActionEditRows");host.replaceChildren();
-      const targets=[["jobForm","New / Edit Job"],["voucherModule","Voucher"],["financeModule","Finance / Expense"],["inventoryModule","Inventory"],["customersModule","Customers"],["reportsModule","Reports"],["jobList","Repair Jobs"],["historyModule","Status History"],["voucherHistoryModule","Voucher History"],["recycleBinModule","Recycle Bin"]];
       quickActionsDraft.forEach((item,index)=>{
         const row=document.createElement("div");row.className="quick-action-edit-row";
         const name=document.createElement("input");name.value=item.label;name.placeholder="Button အမည်";name.setAttribute("aria-label","Button အမည်");name.addEventListener("input",()=>item.label=name.value);
         const select=document.createElement("select");select.setAttribute("aria-label","လုပ်ဆောင်ချက်ရွေးရန်");
-        targets.forEach(([value,label])=>{const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o)});
+        QUICK_ACTION_TARGETS.forEach(([value,label])=>{const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o)});
         select.value=item.target;select.addEventListener("change",()=>item.target=select.value);
-        const remove=document.createElement("button");remove.type="button";remove.className="secondary";remove.textContent="ဖယ်ရှား";remove.addEventListener("click",()=>{quickActionsDraft.splice(index,1);renderQuickActionEditor()});
+        const remove=document.createElement("button");remove.type="button";remove.className="secondary";remove.textContent="ဖယ်ရှား";
+        remove.addEventListener("click",()=>{quickActionsDraft.splice(index,1);renderQuickActionEditor()});
         row.append(name,select,remove);host.append(row);
       });
     }
@@ -1189,8 +1202,11 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
     document.getElementById("cancelQuickActions").addEventListener("click",()=>document.getElementById("quickActionEditor").classList.add("hidden"));
     document.getElementById("saveQuickActions").addEventListener("click",()=>{
       const clean=quickActionsDraft.filter(x=>String(x.label||"").trim()).map(x=>({...x,label:String(x.label).trim()}));
-      try{localStorage.setItem(QUICK_ACTIONS_KEY,JSON.stringify(clean));document.getElementById("quickActionEditor").classList.add("hidden");renderQuickActions();showMessage("Quick Actions ကို ဒီ Browser ထဲတွင် သိမ်းပြီးပါပြီ။");}
-      catch(_){showMessage("Quick Actions သိမ်းမရပါ။ Browser Storage ကို စစ်ပါ။",true);}
+      try{
+        localStorage.setItem(QUICK_ACTIONS_KEY,JSON.stringify(clean));
+        document.getElementById("quickActionEditor").classList.add("hidden");
+        renderQuickActions();showMessage("Quick Actions သိမ်းပြီးပါပြီ။");
+      }catch(_){showMessage("Quick Actions သိမ်းမရပါ။ Browser Storage ကို စစ်ပါ။",true);}
     });
     renderQuickActions();
 
