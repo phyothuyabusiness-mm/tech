@@ -395,6 +395,53 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
   .card,.module-tile{border-radius:15px!important}
 }
 
+
+/* PTY-TECH Apple Premium workspace — persistent compact sidebar */
+.top-search-wrap{display:flex;align-items:center;gap:10px;width:min(430px,38vw);padding:0 14px;border:1px solid #dce3ef;border-radius:15px;background:#f6f8fc;color:#71809a;box-shadow:inset 0 1px 2px #1b2b4608}
+.top-search-wrap>span{font-size:22px;line-height:1}
+.top-search-wrap input{margin:0!important;padding:11px 0!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#1c2942!important;font-size:13px}
+.top-search-wrap input::placeholder{color:#8a96aa}
+body:has(#dashboard:not(.hidden)) main{width:auto;max-width:none;margin:0 0 0 276px;padding:24px clamp(18px,2.4vw,36px)}
+body:has(#dashboard:not(.hidden)) header{padding-left:22px;padding-right:28px}
+.workspace-nav{
+ position:fixed!important;z-index:45!important;left:14px!important;top:112px!important;bottom:16px!important;
+ width:244px!important;height:auto!important;margin:0!important;padding:14px 11px!important;
+ display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;
+ gap:5px!important;overflow-y:auto!important;overflow-x:hidden!important;
+ background:rgba(255,255,255,.88)!important;border:1px solid #e1e7f1!important;border-radius:22px!important;
+ box-shadow:0 18px 50px #263a5b12!important;backdrop-filter:blur(24px)!important;
+}
+.workspace-nav .sidebar-heading{display:flex!important;flex-direction:column;gap:3px;padding:8px 12px 17px!important;margin-bottom:6px;border-bottom:1px solid #e8edf5}
+.workspace-nav .sidebar-heading .sidebar-kicker{font-size:9px!important;letter-spacing:1.8px;color:#8793a8!important;font-weight:800}
+.workspace-nav .sidebar-heading strong{font-size:20px!important;letter-spacing:.5px;color:#172746!important}
+.workspace-nav .sidebar-heading>span:last-child{font-size:11px!important;color:#8793a8!important}
+.workspace-nav .menu-close{display:none!important}
+.workspace-nav a{
+ flex:0 0 auto!important;display:flex!important;align-items:center!important;min-height:39px!important;
+ padding:9px 12px!important;border:1px solid transparent!important;border-radius:12px!important;
+ background:transparent!important;color:#56647c!important;text-align:left!important;font-size:12px!important;font-weight:650!important;
+ white-space:normal!important;transition:background .18s,border-color .18s,color .18s!important
+}
+.workspace-nav a:hover,.workspace-nav a:focus{background:#f0f4ff!important;border-color:#e2e9ff!important;color:#3556c8!important}
+.workspace-nav a.is-active{background:linear-gradient(110deg,#eaf0ff,#f4f6ff)!important;border-color:#dce5ff!important;color:#3155c9!important;font-weight:800!important;box-shadow:inset 3px 0 #5276e8!important}
+#menuBackdrop{display:none!important}
+#dashboard>.card:first-child{border-radius:24px!important}
+#overviewMetrics .module-tile{border-radius:18px!important}
+@media(max-width:900px){
+ body:has(#dashboard:not(.hidden)) main{margin-left:0!important;width:100%!important;padding:18px 14px!important}
+ .workspace-nav{left:12px!important;top:88px!important;bottom:12px!important;width:min(290px,84vw)!important;transform:translateX(calc(-100% - 20px))!important;transition:transform .24s ease!important;z-index:70!important}
+ .workspace-nav.is-open{transform:translateX(0)!important}
+ #menuToggle{display:inline-flex!important}
+ #menuBackdrop:not(.hidden){display:block!important;z-index:65!important}
+ .workspace-nav .menu-close{display:inline-flex!important}
+ .top-search-wrap{width:min(340px,42vw)}
+}
+@media(max-width:560px){
+ body:has(#dashboard:not(.hidden)) header{flex-wrap:wrap;padding:10px 12px!important}
+ .top-search-wrap{order:3;width:100%;max-width:none}
+ body:has(#dashboard:not(.hidden)) main{padding:13px 10px!important}
+}
+
 </style>
 </head>
 
@@ -406,6 +453,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
       <div class="brand-mark">PTY</div>
       <div><h2>PTY-TECH</h2><div class="subbrand">REPAIR INTELLIGENCE · MANAGEMENT SYSTEM</div></div>
     </div>
+    <div class="top-search-wrap"><span aria-hidden="true">⌕</span><input id="topWorkspaceSearch" type="search" placeholder="Search Job, Customer, Tracking Code..." autocomplete="off" aria-label="Search jobs, customers, and tracking codes"></div>
     <div class="header-pill"><span style="color:#35d39a">●</span><span class="desktop-label">Secure Workspace</span><span>MM / EN</span></div>
   </header>
 
@@ -1072,6 +1120,21 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
     menuClose?.addEventListener("click", () => setMenuOpen(false));
     menuBackdrop?.addEventListener("click", () => setMenuOpen(false));
     workspaceNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
+
+    const topWorkspaceSearch = document.getElementById("topWorkspaceSearch");
+    topWorkspaceSearch?.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      const query = topWorkspaceSearch.value.trim();
+      if (!query) return;
+      const jobSearch = document.getElementById("jobSearch");
+      if (jobSearch) {
+        showDashboardView("jobs");
+        jobSearch.value = query;
+        jobSearch.dispatchEvent(new Event("input", {bubbles:true}));
+        jobSearch.focus();
+      }
+    });
+
     document.addEventListener("keydown", event => { if (event.key === "Escape") setMenuOpen(false); });
 
 
