@@ -1188,7 +1188,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
       document.getElementById("voucherJobNo").value = "";
       document.getElementById("voucherTracking").value = "";
       document.getElementById("voucherPaidAmount").value = "0";
-      document.getElementById("voucherPaymentMethod").value = "cash";
+      if (document.getElementById("voucherPaymentMethod")) document.getElementById("voucherPaymentMethod").value = "cash";
       ["voucherPhone", "voucherAddress", "voucherDevice", "voucherProblem"].forEach(id => {
         document.getElementById(id).textContent = "—";
       });
@@ -1363,7 +1363,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
       document.getElementById("voucherJobNo").value=v.repair_job_no==null?"":String(v.repair_job_no);
       document.getElementById("voucherTracking").value=v.tracking_code||"";
       document.getElementById("voucherPaidAmount").value=Number(v.paid_amount||0);
-      document.getElementById("voucherPaymentMethod").value=v.payment_method||"cash";
+      if (document.getElementById("voucherPaymentMethod")) document.getElementById("voucherPaymentMethod").value=v.payment_method||"cash";
       document.getElementById("voucherPhone").textContent=v.customer_phone||"—";
       document.getElementById("voucherAddress").textContent=v.customer_address||"—";
       document.getElementById("voucherDevice").textContent=v.device||"—";
