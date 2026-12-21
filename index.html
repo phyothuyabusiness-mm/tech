@@ -171,6 +171,159 @@ html{scroll-padding-top:145px}
 /* PWA connectivity indicator */
 #connectivityBanner{position:sticky;top:0;z-index:19;padding:8px 16px;text-align:center;font-size:12px;font-weight:700;background:#123b2d;color:#9ff0c9;border-bottom:1px solid #28664e}
 #connectivityBanner.is-offline{background:#49351b;color:#ffe0a3;border-color:#80602c}
+
+
+/* PTY-TECH V2 — visual layer only; existing application logic is unchanged */
+:root{
+  color-scheme:dark;
+  --bg:#080d18;--panel:#101a2b;--panel2:#142139;--line:#263750;
+  --text:#edf3ff;--muted:#9aa9c1;--violet:#8b7cff;--cyan:#48c8e8;
+  --green:#36d6a0;--red:#ff7188;--amber:#f4bd60;
+}
+html{scroll-padding-top:100px}
+body{
+  background:
+    radial-gradient(ellipse at 8% 0%,#6654d522,transparent 34%),
+    radial-gradient(ellipse at 92% 12%,#168bb31b,transparent 30%),
+    #080d18;color:var(--text)
+}
+body:before{opacity:.12;background-size:32px 32px}
+#connectivityBanner{
+  background:#0d2c27;color:#8ef0c5;border-color:#205c4c;
+  font-size:11px;letter-spacing:.2px;padding:7px 12px
+}
+header{
+  min-height:76px;padding:12px clamp(18px,3vw,38px);
+  background:#0b1322ed;border-bottom:1px solid #263750;
+  box-shadow:0 8px 30px #0003
+}
+header h2{color:#f1f5ff;font-size:17px;letter-spacing:1.8px}
+header .subbrand{color:#91a1bc;font-size:10px;letter-spacing:1px}
+.brand-mark{
+  width:44px;height:44px;border-radius:14px;
+  background:linear-gradient(145deg,#8276ff,#4856d9 62%,#168eae);
+  box-shadow:0 8px 26px #655bff55
+}
+.header-pill{background:#121f33;border-color:#2b3d59;color:#cbd7eb}
+main{width:min(1600px,100%);padding:26px clamp(18px,3vw,38px)}
+.card{
+  background:linear-gradient(145deg,#111d30f5,#0e1727f5);
+  border:1px solid #263750;border-radius:20px;
+  box-shadow:0 18px 50px #0003;padding:clamp(18px,2vw,26px)
+}
+#dashboard>.card:first-child{
+  background:linear-gradient(115deg,#171e3b,#14233b 62%,#103346);
+  border-color:#35446b;padding:26px 30px
+}
+#dashboard>.card:first-child h3{font-size:clamp(24px,2.4vw,32px);color:#f5f7ff}
+#dashboard>.card:first-child p{color:#aabbd5}
+#logout{background:#1b2941;border:1px solid #3a4d6c;box-shadow:none}
+.module-strip{gap:14px;margin:0 0 22px}
+.module-tile{
+  position:relative;overflow:hidden;min-height:132px;padding:18px;
+  border:1px solid #293b58;border-radius:17px;
+  background:linear-gradient(145deg,#142139,#101a2b);
+  box-shadow:0 10px 26px #0002
+}
+.module-tile:after{
+  content:"";position:absolute;width:100px;height:100px;right:-42px;bottom:-52px;
+  border:1px solid #8c91ff22;border-radius:50%;box-shadow:0 0 0 15px #8c91ff08
+}
+.module-tile .tile-icon{
+  width:36px;height:36px;border-radius:12px;
+  background:#29264f;color:#bcb5ff;margin-bottom:14px
+}
+.module-tile strong{font-size:25px;color:#f4f7ff;font-weight:800}
+.module-tile span{color:#9aa9c1;font-size:11px;line-height:1.6}
+.status-overview-tile:hover,.status-overview-tile:focus{
+  border-color:#8278ff;box-shadow:0 12px 28px #5f58df25
+}
+.workspace-nav{
+  position:fixed;z-index:40;top:112px;left:18px;bottom:18px;
+  width:244px;margin:0;padding:18px 12px;display:flex;
+  flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;
+  overflow-y:auto;overflow-x:hidden;
+  background:linear-gradient(180deg,#111c30f7,#0d1727f7);
+  border:1px solid #2a3a55;border-radius:20px;
+  box-shadow:0 18px 48px #0005;backdrop-filter:blur(20px)
+}
+.workspace-nav .sidebar-heading{
+  display:flex;gap:5px;padding:9px 12px 18px;margin-bottom:8px;
+  border-bottom:1px solid #293951
+}
+.sidebar-kicker{color:#9b91ff;font-size:10px;letter-spacing:2px}
+.sidebar-heading strong{color:#f0f4ff;font-size:21px}
+.sidebar-heading>span:last-child{color:#94a5c0}
+.workspace-nav a{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  white-space:normal;text-align:left;padding:12px 13px;
+  color:#aab9d1;background:transparent;border:1px solid transparent;
+  border-radius:12px;font-size:12px;line-height:1.5
+}
+.workspace-nav a:hover,.workspace-nav a:focus{
+  color:#fff;background:#1b2942;border-color:#35466a
+}
+.workspace-nav a.is-active{
+  color:#fff;background:linear-gradient(100deg,#37356f,#222d50);
+  border-color:#514c9a;font-weight:800;box-shadow:inset 3px 0 #9b8cff
+}
+main{margin-left:270px;width:calc(100% - 270px);max-width:none}
+#message:not(:empty){
+  color:#dce7fb;background:#17243a;border:1px solid #344866;
+  border-radius:13px;box-shadow:0 8px 24px #0002
+}
+.module-note{background:#111d30;border-color:#344763;color:#aebdd4}
+#jobCount{background:#111e31;border-color:#30425e;color:#c4d1e6}
+.table-wrap{border:1px solid #2b3c57;border-radius:14px}
+table{font-size:12px}
+th{background:#1a2941;color:#b9c8df;border-bottom:1px solid #30415d}
+td{color:#dce6f6;border-bottom-color:#263750}
+tbody tr,tbody tr:nth-child(even){background:#101b2c}
+tbody tr:hover{background:#1a2941}
+input,textarea,select,.status-select{
+  background:#0b1423;border-color:#30415d;color:#edf3ff
+}
+input::placeholder,textarea::placeholder{color:#71839f}
+label{color:#c4d1e5}
+button{border-radius:11px;background:linear-gradient(110deg,#776bfa,#4d5edb);box-shadow:0 6px 16px #5c5be533}
+button.secondary{background:#18263d;border-color:#344966;color:#dce7f8;box-shadow:none}
+button.danger{background:#351c2b;border-color:#71384b;color:#ffb8c5;box-shadow:none}
+#login{background:linear-gradient(145deg,#142139,#0e1727);border-color:#2e405e}
+#login:before{color:#a59aff}
+#login h3{color:#f4f7ff}
+#editNotice{background:#28254b;color:#d1caff}
+@media(max-width:1050px){
+  main{margin:0 auto;width:100%;max-width:1600px}
+  .workspace-nav{
+    position:sticky;top:76px;left:auto;bottom:auto;width:100%;
+    margin:0 0 18px;padding:8px;display:flex;flex-direction:row;
+    flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;
+    background:#111c30f5;border:1px solid #2a3a55;border-radius:15px
+  }
+  .workspace-nav .sidebar-heading{display:none}
+  .workspace-nav a{flex:0 0 auto;white-space:nowrap;padding:10px 12px}
+}
+@media(max-width:560px){
+  main{padding:14px 10px}
+  header{min-height:66px;padding:10px 13px}
+  .brand-mark{width:38px;height:38px}
+  header h2{font-size:14px}
+  header .subbrand{font-size:8px;letter-spacing:.5px}
+  .header-pill{display:flex;font-size:9px;padding:7px 9px}
+  .header-pill .desktop-label{display:none}
+  .module-strip{gap:9px}
+  .module-tile{min-height:112px;padding:13px;border-radius:14px}
+  .module-tile strong{font-size:21px}
+  .workspace-nav{top:66px;margin-bottom:13px;padding:6px}
+  .workspace-nav a{font-size:10px;padding:9px 10px}
+  .card{padding:16px;border-radius:16px}
+  #dashboard>.card:first-child{padding:21px 18px}
+  .table-wrap{border-radius:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
+
 </style>
 </head>
 
