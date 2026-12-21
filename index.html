@@ -51,7 +51,9 @@ button.danger{background:#351c2a;border-color:#663044;color:#ffb7c2}
 #dashboard>.card:first-child:after{content:"";position:absolute;width:230px;height:230px;right:-70px;top:-125px;border:1px solid #ffffff17;border-radius:50%;box-shadow:0 0 0 28px #ffffff05,0 0 0 60px #ffffff04}
 #dashboard>.card:first-child h3{font-size:clamp(23px,3vw,32px);letter-spacing:-1px}
 #dashboard>.card:first-child p{color:#aab9d2;margin:8px 0 18px}
-#logout{position:relative;z-index:1}
+#logout{position:absolute;top:16px;right:18px;z-index:2;padding:6px 10px;font-size:10px;line-height:1;border-radius:8px;min-height:28px;opacity:.88}
+#logout:hover{opacity:1}
+@media(max-width:520px){#logout{top:12px;right:12px;padding:5px 8px;font-size:9px;min-height:25px}}
 #dashboard>.card:nth-of-type(2){background:linear-gradient(145deg,#121d30,#101827)}
 #jobForm .grid>div{min-width:0}
 #jobSubmit{margin-right:8px}
