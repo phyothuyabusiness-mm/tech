@@ -1400,13 +1400,21 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
       }
     }
     let voucherJobsCache = [];
+    function updateVoucherCustomerDetailVisibility() {
+      const mode = document.getElementById("voucherMode")?.value || "solar";
+      const jobNo = document.getElementById("voucherJobNo")?.value || "";
+      const linkedJob = voucherJobsCache.find(job => String(job.job_no) === String(jobNo));
+      const jobIsSolar = linkedJob?.job_mode === "solar_install";
+      const deviceField = document.getElementById("voucherDeviceField");
+      const problemField = document.getElementById("voucherProblemField");
+      if (deviceField) deviceField.style.display = jobIsSolar ? "none" : "";
+      if (problemField) problemField.style.display = mode === "solar" || jobIsSolar ? "none" : "";
+    }
     function setVoucherCustomer(job) {
       if (!job) return;
-      const solarMode=job.job_mode==="solar_install";
-      document.getElementById("voucherDeviceField").style.display=solarMode?"none":"";
-      document.getElementById("voucherProblemField").style.display=solarMode?"none":"";
       document.getElementById("voucherCustomer").value = job.customer_name || "";
       document.getElementById("voucherJobNo").value = job.job_no == null ? "" : String(job.job_no);
+      updateVoucherCustomerDetailVisibility();
       document.getElementById("voucherTracking").value = job.tracking_code || "";
       document.getElementById("voucherPhone").textContent = job.customer_phone || "—";
       document.getElementById("voucherAddress").textContent = job.customer_address || "—";
@@ -1469,6 +1477,7 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
         service: { title: "🔧 Service Voucher · ဝန်ဆောင်မှုဘောင်ချာ", items: ["Labour Charge", "Installation Service", "Maintenance Service", "Inspection Fee", "Transport Fee", "Other Service"] }
       };
       const config = configs[mode] || configs.solar;
+      updateVoucherCustomerDetailVisibility();
       const heading = document.getElementById("voucherHeading");
       const options = document.getElementById("voucherItemOptions");
       if (heading) heading.textContent = config.title;
