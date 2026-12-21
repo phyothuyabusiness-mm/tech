@@ -479,6 +479,13 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
 
 
 /* Editable Overview Quick Actions */
+/* Header Liquid Glass actions */
+.header-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.header-glass-btn{min-height:38px;padding:8px 14px!important;border:1px solid rgba(255,255,255,.76)!important;border-radius:14px!important;background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(214,230,255,.38))!important;color:#263750!important;backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);box-shadow:0 8px 24px rgba(40,60,90,.12),inset 0 1px 0 rgba(255,255,255,.92)!important;font-size:11px!important}
+.header-glass-btn:hover{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(210,228,255,.55))!important}
+.logout-glass-btn{padding:7px 11px!important;min-height:34px!important}
+@media(max-width:760px){header{flex-wrap:wrap}.header-actions{order:4;width:100%;justify-content:flex-end}.top-search-wrap{flex:1 1 100%}}
+
 /* Liquid Glass Quick Action editor controls */
 .quick-action-edit-btn{border:1px solid rgba(255,255,255,.72)!important;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(220,232,255,.34))!important;color:#24344f!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 24px rgba(42,65,100,.13),inset 0 1px 0 rgba(255,255,255,.9)!important;border-radius:14px!important;padding:9px 16px!important}
 .quick-action-glass{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(225,236,255,.42))!important;border:1px solid rgba(255,255,255,.78)!important;backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:0 14px 34px rgba(40,60,95,.12),inset 0 1px 0 rgba(255,255,255,.9)!important;border-radius:18px!important}
@@ -504,6 +511,10 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
       <div><h2>PTY-TECH</h2><div class="subbrand">REPAIR INTELLIGENCE · MANAGEMENT SYSTEM</div></div>
     </div>
     <div class="top-search-wrap"><span aria-hidden="true">⌕</span><input id="topWorkspaceSearch" type="search" placeholder="Search Job, Customer, Tracking Code..." autocomplete="off" aria-label="Search jobs, customers, and tracking codes"></div>
+    <div class="header-actions hidden" id="headerActions">
+      <button type="button" id="addQuickActionTop" class="header-glass-btn">＋ Add Button</button>
+      <button type="button" id="logout" class="header-glass-btn logout-glass-btn">Logout</button>
+    </div>
     <div class="header-pill"><span style="color:#35d39a">●</span><span class="desktop-label">Secure Workspace</span><span>MM / EN</span></div>
   </header>
 
@@ -611,14 +622,6 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
           <p class="muted" style="font-size:12px;margin-bottom:0">ပြင်ဆင်ချက်များကို ဒီ Browser ထဲတွင် အလိုအလျောက်သိမ်းထားပါမည်။</p>
         </div>
       </section>
-
-      <div class="card" id="overviewHero">
-        <span class="view-eyebrow">OVERVIEW</span><h3>Admin Dashboard</h3>
-        <p>PTY-TECH Repair Job Management</p>
-        <button id="logout" class="secondary" type="button">
-          Logout
-        </button>
-      </div>
 
       <section class="card" id="excelSyncModule" style="margin:18px 0">
         <h3>▦ Excel / OneDrive Sync · Excel ချိတ်ဆက်မှု</h3>
@@ -1202,9 +1205,18 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
       quickActionsDraft=readQuickActions().map(x=>({...x}));
       renderQuickActionEditor();document.getElementById("quickActionEditor").classList.remove("hidden");
     });
-    document.getElementById("addQuickAction").addEventListener("click",()=>{
-      if(quickActionsDraft.length>=12){showMessage("Quick Action အများဆုံး ၁၂ ခု ထည့်နိုင်ပါသည်။",true);return;}
-      quickActionsDraft.push({id:"qa-"+Date.now(),label:quickActionTargetLabel("jobForm"),icon:"＋",target:"jobForm",customLabel:false});renderQuickActionEditor();
+    function addQuickActionDraft(){
+      if(quickActionsDraft.length>=12){showMessage("Quick Action အများဆုံး ၁၂ ခု ထည့်နိုင်ပါသည်။",true);return false;}
+      quickActionsDraft.push({id:"qa-"+Date.now(),label:quickActionTargetLabel("jobForm"),icon:"＋",target:"jobForm",customLabel:false});
+      renderQuickActionEditor();
+      return true;
+    }
+    document.getElementById("addQuickAction").addEventListener("click",addQuickActionDraft);
+    document.getElementById("addQuickActionTop").addEventListener("click",()=>{
+      quickActionsDraft=readQuickActions().map(x=>({...x}));
+      document.getElementById("quickActionEditor").classList.remove("hidden");
+      addQuickActionDraft();
+      document.getElementById("quickActionEditor").scrollIntoView({behavior:"smooth",block:"nearest"});
     });
     document.getElementById("cancelQuickActions").addEventListener("click",()=>document.getElementById("quickActionEditor").classList.add("hidden"));
     document.getElementById("saveQuickActions").addEventListener("click",()=>{
@@ -1219,6 +1231,7 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
 
     function showDashboard(signedIn) {
       document.getElementById("menuToggle")?.classList.toggle("hidden", !signedIn);
+      document.getElementById("headerActions")?.classList.toggle("hidden", !signedIn);
       if (!signedIn) { document.getElementById("workspaceNav")?.classList.remove("is-open"); document.getElementById("menuBackdrop")?.classList.add("hidden"); document.body.style.overflow = ""; }
       loginSection.classList.toggle("hidden", signedIn);
       dashboard.classList.toggle("hidden", !signedIn);
@@ -1670,7 +1683,7 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
 
     // Show only the section selected from the slide menu.
     const dashboardViews = {
-      overview: ["overviewHero", "overviewMetrics"],
+      overview: ["overviewMetrics"],
       jobs: ["jobList"],
       history: ["historyModule"],
       jobForm: ["jobFormModule"],
@@ -1685,7 +1698,6 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
     function showDashboardView(viewName) {
       const targets = dashboardViews[viewName] || dashboardViews.overview;
       const sections = [
-        document.getElementById("overviewHero"),
         document.getElementById("overviewMetrics"),
         document.getElementById("jobList"),
         document.getElementById("historyModule"),
