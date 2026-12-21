@@ -442,6 +442,71 @@ body:has(#dashboard:not(.hidden)) header{padding-left:22px;padding-right:28px}
  body:has(#dashboard:not(.hidden)) main{padding:13px 10px!important}
 }
 
+
+/* Reference-matched PTY-TECH dark Apple dashboard */
+:root{color-scheme:dark!important;--bg:#071326!important;--panel:#101f38!important;--panel2:#142744!important;--line:#263c5d!important;--text:#edf4ff!important;--muted:#9aacc7!important}
+body{background:#071326!important;color:#edf4ff!important}
+body:before{opacity:.08!important}
+body:has(#dashboard:not(.hidden)) header{background:#0b1b34!important;border-bottom:1px solid #203654!important;color:#f5f8ff!important}
+body:has(#dashboard:not(.hidden)) header .brand-lockup h2,
+body:has(#dashboard:not(.hidden)) header .subbrand{color:#f5f8ff!important}
+body:has(#dashboard:not(.hidden)) main{background:#071326!important;margin-left:252px!important;padding:22px 28px!important}
+.workspace-nav{background:#0c1c35!important;border:1px solid #203958!important;border-radius:18px!important;box-shadow:0 16px 42px #0005!important}
+.workspace-nav .sidebar-heading{border-color:#223957!important}
+.workspace-nav .sidebar-heading strong,.workspace-nav .sidebar-heading>span:last-child{color:#eef4ff!important}
+.workspace-nav .sidebar-heading .sidebar-kicker{color:#7f96b8!important}
+.workspace-nav a{color:#b5c4dc!important}
+.workspace-nav a:hover,.workspace-nav a:focus{background:#172d4d!important;border-color:#29466d!important;color:#fff!important}
+.workspace-nav a.is-active{background:linear-gradient(100deg,#174d91,#163866)!important;border-color:#2c67b5!important;color:#fff!important;box-shadow:inset 3px 0 #55a4ff!important}
+.top-search-wrap{background:#101f38!important;border-color:#2b4263!important;color:#a8bad5!important}
+.top-search-wrap input{color:#f4f7ff!important}
+.top-search-wrap input::placeholder{color:#8296b5!important}
+.header-pill{background:#102440!important;border:1px solid #29415f!important;color:#e9f1ff!important}
+#overviewHero{display:flex!important;align-items:center;justify-content:space-between;gap:18px;min-height:82px!important;padding:14px 20px!important;margin-bottom:16px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#overviewHero .view-eyebrow{color:#80a8db!important}
+#overviewHero h3{font-size:24px!important;margin:2px 0!important;color:#fff!important}
+#overviewHero p{margin:0!important;color:#9aacc7!important}
+#overviewHero #logout{margin-left:auto!important}
+#overviewMetrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important;margin:0 0 16px!important}
+#overviewMetrics .module-tile{display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-height:112px!important;padding:16px!important;border-radius:17px!important;background:#10213b!important;border:1px solid #263f62!important;box-shadow:0 10px 28px #0002!important}
+#overviewMetrics .module-tile .tile-icon{width:34px;height:34px;border-radius:11px;background:#1a3961!important;color:#8fc4ff!important;display:grid;place-items:center}
+#overviewMetrics .module-tile strong{font-size:28px!important;color:#fff!important}
+#overviewMetrics .module-tile span{font-size:11px!important;color:#a9bad3!important}
+#overviewMetrics .module-tile:nth-child(1),#overviewMetrics .module-tile:nth-child(2),#overviewMetrics .module-tile:nth-child(4),#overviewMetrics .module-tile:nth-child(6),#overviewMetrics .module-tile:nth-child(7){display:none!important}
+#overviewMetrics .module-tile:nth-child(8){order:1}
+#overviewMetrics .module-tile:nth-child(5){order:2}
+#overviewMetrics .module-tile:nth-child(3){order:3}
+#overviewMetrics .module-tile:nth-child(9){order:4}
+#excelSyncModule{background:#10213b!important;border:1px solid #263f62!important;color:#edf4ff!important}
+#excelSyncModule .muted{color:#9aacc7!important}
+#dashboard .card:not(#overviewHero):not(#excelSyncModule){background:#10213b!important;border:1px solid #263f62!important;color:#edf4ff!important}
+#dashboard .card h3{color:#f3f7ff!important}
+#dashboard .card p,#dashboard .card label{color:#a9bad3!important}
+#dashboard input,#dashboard select,#dashboard textarea{background:#0b1930!important;color:#f3f7ff!important;border-color:#304766!important}
+#dashboard button{border-radius:11px!important}
+#appleDashGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.9fr);gap:16px;margin:0 0 18px}
+#appleTrendCard,#appleQuickCard,#appleRecentCard{background:#10213b;border:1px solid #263f62;border-radius:18px;padding:17px;min-width:0}
+.apple-widget-title{font-size:14px;font-weight:800;color:#f4f7ff;margin:0 0 14px}
+#appleTrendSvg{width:100%;height:auto;display:block;overflow:visible}
+#appleTrendSvg text{fill:#9db0cc;font-size:10px}
+#appleTrendSvg .gridline{stroke:#2a4162;stroke-width:1}
+#appleTrendSvg .trendline{fill:none;stroke:#40a5ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#appleTrendSvg .trendarea{fill:url(#trendFill)}
+#appleQuickActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#appleQuickActions a{display:flex;align-items:center;gap:9px;padding:12px 10px;border:1px solid #294565;border-radius:12px;background:#142b4b;color:#eaf3ff;text-decoration:none;font-size:12px;font-weight:750}
+#appleQuickActions a:hover{background:#1a3b65;border-color:#3e77b4}
+#appleQuickActions .quick-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#1d4b7e;color:#8ccaff;font-size:16px}
+#appleStatusLegend{display:grid;gap:9px;margin-top:14px}
+.apple-legend-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#b7c6dc}
+.apple-legend-row strong{color:#fff}
+#appleRecentTable{width:100%;border-collapse:collapse;font-size:12px}
+#appleRecentTable th{text-align:left;color:#90a8c9;font-size:10px;letter-spacing:.6px;padding:9px;border-bottom:1px solid #2a4162}
+#appleRecentTable td{padding:10px 9px;border-bottom:1px solid #213754;color:#e4edfa}
+#appleRecentTable tr:last-child td{border-bottom:0}
+#appleRecentTable .status-pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#1a4168;color:#a9d5ff;font-size:10px}
+@media(max-width:1050px){body:has(#dashboard:not(.hidden)) main{margin-left:0!important;padding:16px!important}#appleDashGrid{grid-template-columns:1fr}}
+@media(max-width:700px){#overviewMetrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}#overviewHero{align-items:flex-start;flex-wrap:wrap;padding:12px!important}#appleQuickActions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 
@@ -556,6 +621,36 @@ body:has(#dashboard:not(.hidden)) header{padding-left:22px;padding-right:28px}
         </button>
       </div>
 
+      <section id="appleDashGrid" aria-label="Dashboard analytics">
+        <div id="appleTrendCard">
+          <h3 class="apple-widget-title">▥ Job Trend (Last 30 Days)</h3>
+          <svg id="appleTrendSvg" viewBox="0 0 620 190" role="img" aria-label="Repair jobs trend over the last 30 days">
+            <defs><linearGradient id="trendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#39a4ff" stop-opacity=".38"/><stop offset="1" stop-color="#39a4ff" stop-opacity="0"/></linearGradient></defs>
+            <g id="appleTrendGrid"></g><path id="appleTrendArea" class="trendarea" d=""/><path id="appleTrendLine" class="trendline" d=""/><g id="appleTrendLabels"></g>
+          </svg>
+          <p id="appleTrendCaption" style="font-size:11px;margin:4px 0 0;color:#93a8c7">Last 30 days · Data from Repair Jobs</p>
+        </div>
+        <div id="appleQuickCard">
+          <h3 class="apple-widget-title">⚡ Quick Actions</h3>
+          <div id="appleQuickActions">
+            <a href="#jobForm"><span class="quick-icon">＋</span>Add Job</a>
+            <a href="#voucherModule"><span class="quick-icon">▤</span>Print Voucher</a>
+            <a href="#jobList"><span class="quick-icon">⌕</span>Tracking / Jobs</a>
+            <a href="./repair-ai/"><span class="quick-icon">✦</span>Repair AI</a>
+          </div>
+          <div class="apple-widget-title" style="margin-top:20px">◉ Job Status Overview</div>
+          <div id="appleStatusLegend">
+            <div class="apple-legend-row"><span>● Completed</span><strong id="appleLegendCompleted">—</strong></div>
+            <div class="apple-legend-row"><span>● In Repair</span><strong id="appleLegendRepairing">—</strong></div>
+            <div class="apple-legend-row"><span>● Received</span><strong id="appleLegendReceived">—</strong></div>
+            <div class="apple-legend-row"><span>● Delivered</span><strong id="appleLegendDelivered">—</strong></div>
+          </div>
+        </div>
+      </section>
+      <section id="appleRecentCard" style="margin:0 0 18px">
+        <h3 class="apple-widget-title">◷ Recent Repair Jobs</h3>
+        <div style="overflow-x:auto"><table id="appleRecentTable"><thead><tr><th>JOB NO.</th><th>CUSTOMER</th><th>DEVICE</th><th>STATUS</th><th>RECEIVED</th></tr></thead><tbody id="appleRecentRows"><tr><td colspan="5">Loading repair jobs…</td></tr></tbody></table></div>
+      </section>
       <section class="card" id="excelSyncModule" style="margin:18px 0">
         <h3>▦ Excel / OneDrive Sync · Excel ချိတ်ဆက်မှု</h3>
         <p class="muted">OneDrive Personal မှာ Workbook ဖိုင်ကို Sync လုပ်ပြီး Excel မှာ ပြင်ဆင်ထားတဲ့ Repair Job စာရင်းကို Website Database သို့ ပြန်သွင်းနိုင်သည်။ Import လုပ်ရာတွင် ID ပါသော ရှိပြီးသား Job များကိုသာ Update လုပ်မည်။ ဖျက်ခြင်းမလုပ်ပါ။</p>
@@ -576,7 +671,8 @@ body:has(#dashboard:not(.hidden)) header{padding-left:22px;padding-right:28px}
         <div class="module-tile status-overview-tile" role="button" tabindex="0" data-status-filter="completed"><div class="tile-icon">✓</div><strong id="statusCountCompleted">—</strong><span>ပြုပြင်ပြီး · Completed</span></div>
         <div class="module-tile status-overview-tile" role="button" tabindex="0" data-status-filter="delivered"><div class="tile-icon">↗</div><strong id="statusCountDelivered">—</strong><span>ပစ္စည်းပြန်လည်ပေးအပ်ပြီး · Delivered</span></div>
         <div class="module-tile status-overview-tile" role="button" tabindex="0" data-status-filter="cancelled"><div class="tile-icon">×</div><strong id="statusCountCancelled">—</strong><span>ပယ်ဖျက်ထား · Cancelled</span></div>
-        <div class="module-tile"><div class="tile-icon">▦</div><strong id="metricTotal">—</strong><span>Repair Jobs စုစုပေါင်း</span></div>
+        <div class="module-tile"><div class="tile-icon">▦</div><strong id="metricTotal">—</strong><span>Total Jobs</span></div>
+        <div class="module-tile"><div class="tile-icon">⌛</div><strong id="statusCountOverdue">—</strong><span>Overdue</span></div>
       </div>
       <div id="menuBackdrop" class="menu-backdrop hidden" aria-hidden="true"></div>
       <nav class="workspace-nav" id="workspaceNav" aria-label="Workspace sections">
@@ -2122,6 +2218,7 @@ body:has(#dashboard:not(.hidden)) header{padding-left:22px;padding-right:28px}
       const uniqueCustomers = new Set(rows.map(job => String(job.customer_phone || job.customer_name || "").trim().toLowerCase()).filter(Boolean)).size;
       const metric = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
       metric("metricTotal", rows.length);
+      metric("statusCountOverdue", rows.filter(job => job.estimated_completion_date && new Date(job.estimated_completion_date + "T23:59:59") < new Date() && !["completed","delivered","cancelled"].includes(job.status)).length);
       metric("statusCountReceived", rows.filter(job => job.status === "received").length);
       metric("statusCountDiagnosing", rows.filter(job => job.status === "diagnosing").length);
       metric("statusCountRepairing", rows.filter(job => job.status === "repairing").length);
@@ -2132,6 +2229,41 @@ body:has(#dashboard:not(.hidden)) header{padding-left:22px;padding-right:28px}
       metric("metricActive", activeCount);
       metric("metricCompleted", completedCount);
       metric("metricValue", formatMMK(totalEstimate));
+
+      metric("appleLegendCompleted", rows.filter(job => ["completed","delivered"].includes(job.status)).length);
+      metric("appleLegendRepairing", rows.filter(job => ["repairing","waiting_parts","diagnosing"].includes(job.status)).length);
+      metric("appleLegendReceived", rows.filter(job => job.status === "received").length);
+      metric("appleLegendDelivered", rows.filter(job => job.status === "delivered").length);
+      const recentRows = document.getElementById("appleRecentRows");
+      if (recentRows) {
+        recentRows.replaceChildren();
+        rows.slice(0,5).forEach(job => {
+          const tr=document.createElement("tr");
+          const vals=[job.job_no,job.customer_name,job.device_type,job.status,formatDate(job.received_at)];
+          vals.forEach((value,index)=>{
+            const td=document.createElement("td");
+            if(index===3){const badge=document.createElement("span");badge.className="status-pill";badge.textContent=String(value||"—").replaceAll("_"," ");td.appendChild(badge);}
+            else td.textContent=value==null?"—":String(value);
+            tr.appendChild(td);
+          });
+          recentRows.appendChild(tr);
+        });
+        if(!rows.length)recentRows.innerHTML='<tr><td colspan="5">No repair jobs found</td></tr>';
+      }
+      const trendPath=document.getElementById("appleTrendLine"), trendArea=document.getElementById("appleTrendArea"), trendGrid=document.getElementById("appleTrendGrid"), trendLabels=document.getElementById("appleTrendLabels");
+      if(trendPath&&trendArea&&trendGrid&&trendLabels){
+        const days=Array.from({length:30},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(29-i));return d;});
+        const counts=days.map(day=>rows.filter(job=>{if(!job.received_at)return false;const dt=new Date(job.received_at);return dt.getFullYear()===day.getFullYear()&&dt.getMonth()===day.getMonth()&&dt.getDate()===day.getDate();}).length);
+        const max=Math.max(1,...counts),x=i=>24+i*(572/29),y=v=>145-(v/max)*112;
+        const pts=counts.map((v,i)=>[x(i),y(v)]);
+        const d=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+        trendPath.setAttribute("d",d);
+        trendArea.setAttribute("d",d+" L "+x(29)+" 150 L "+x(0)+" 150 Z");
+        trendGrid.innerHTML=[0,.5,1].map(t=>{const yy=145-t*112;return '<line class="gridline" x1="24" x2="596" y1="'+yy+'" y2="'+yy+'"/><text x="4" y="'+(yy-4)+'">'+Math.round(max*t)+'</text>';}).join("");
+        trendLabels.innerHTML=[0,7,14,21,29].map(i=>'<text x="'+x(i)+'" y="174" text-anchor="middle">'+days[i].toLocaleDateString(undefined,{month:"short",day:"numeric"})+'</text>').join("");
+        const caption=document.getElementById("appleTrendCaption");if(caption)caption.textContent="Last 30 days · "+counts.reduce((a,b)=>a+b,0)+" jobs received";
+      }
+
       updateReports(rows);
       for (const job of rows) {
         const tr = document.createElement("tr");
