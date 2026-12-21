@@ -472,7 +472,11 @@ body:has(#dashboard:not(.hidden)) main{background:#071326!important;margin-left:
 #overviewMetrics .module-tile .tile-icon{width:34px;height:34px;border-radius:11px;background:#1a3961!important;color:#8fc4ff!important;display:grid;place-items:center}
 #overviewMetrics .module-tile strong{font-size:28px!important;color:#fff!important}
 #overviewMetrics .module-tile span{font-size:11px!important;color:#a9bad3!important}
-#overviewMetrics .module-tile:nth-child(n+5){display:none!important}
+#overviewMetrics .module-tile:nth-child(1),#overviewMetrics .module-tile:nth-child(2),#overviewMetrics .module-tile:nth-child(4),#overviewMetrics .module-tile:nth-child(6),#overviewMetrics .module-tile:nth-child(7){display:none!important}
+#overviewMetrics .module-tile:nth-child(8){order:1}
+#overviewMetrics .module-tile:nth-child(5){order:2}
+#overviewMetrics .module-tile:nth-child(3){order:3}
+#overviewMetrics .module-tile:nth-child(9){order:4}
 #excelSyncModule{background:#10213b!important;border:1px solid #263f62!important;color:#edf4ff!important}
 #excelSyncModule .muted{color:#9aacc7!important}
 #dashboard .card:not(#overviewHero):not(#excelSyncModule){background:#10213b!important;border:1px solid #263f62!important;color:#edf4ff!important}
@@ -632,7 +636,7 @@ body:has(#dashboard:not(.hidden)) main{background:#071326!important;margin-left:
             <a href="#jobForm"><span class="quick-icon">＋</span>Add Job</a>
             <a href="#voucherModule"><span class="quick-icon">▤</span>Print Voucher</a>
             <a href="#jobList"><span class="quick-icon">⌕</span>Tracking / Jobs</a>
-            <a href="#repairAiModule"><span class="quick-icon">✦</span>Repair AI</a>
+            <a href="./repair-ai/"><span class="quick-icon">✦</span>Repair AI</a>
           </div>
           <div class="apple-widget-title" style="margin-top:20px">◉ Job Status Overview</div>
           <div id="appleStatusLegend">
@@ -667,7 +671,8 @@ body:has(#dashboard:not(.hidden)) main{background:#071326!important;margin-left:
         <div class="module-tile status-overview-tile" role="button" tabindex="0" data-status-filter="completed"><div class="tile-icon">✓</div><strong id="statusCountCompleted">—</strong><span>ပြုပြင်ပြီး · Completed</span></div>
         <div class="module-tile status-overview-tile" role="button" tabindex="0" data-status-filter="delivered"><div class="tile-icon">↗</div><strong id="statusCountDelivered">—</strong><span>ပစ္စည်းပြန်လည်ပေးအပ်ပြီး · Delivered</span></div>
         <div class="module-tile status-overview-tile" role="button" tabindex="0" data-status-filter="cancelled"><div class="tile-icon">×</div><strong id="statusCountCancelled">—</strong><span>ပယ်ဖျက်ထား · Cancelled</span></div>
-        <div class="module-tile"><div class="tile-icon">▦</div><strong id="metricTotal">—</strong><span>Repair Jobs စုစုပေါင်း</span></div>
+        <div class="module-tile"><div class="tile-icon">▦</div><strong id="metricTotal">—</strong><span>Total Jobs</span></div>
+        <div class="module-tile"><div class="tile-icon">⌛</div><strong id="statusCountOverdue">—</strong><span>Overdue</span></div>
       </div>
       <div id="menuBackdrop" class="menu-backdrop hidden" aria-hidden="true"></div>
       <nav class="workspace-nav" id="workspaceNav" aria-label="Workspace sections">
@@ -2213,6 +2218,7 @@ body:has(#dashboard:not(.hidden)) main{background:#071326!important;margin-left:
       const uniqueCustomers = new Set(rows.map(job => String(job.customer_phone || job.customer_name || "").trim().toLowerCase()).filter(Boolean)).size;
       const metric = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
       metric("metricTotal", rows.length);
+      metric("statusCountOverdue", rows.filter(job => job.estimated_completion_date && new Date(job.estimated_completion_date + "T23:59:59") < new Date() && !["completed","delivered","cancelled"].includes(job.status)).length);
       metric("statusCountReceived", rows.filter(job => job.status === "received").length);
       metric("statusCountDiagnosing", rows.filter(job => job.status === "diagnosing").length);
       metric("statusCountRepairing", rows.filter(job => job.status === "repairing").length);
