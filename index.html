@@ -475,7 +475,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
         <p id="offlineVoucherStatus" class="muted" role="status"></p>
         <div id="offlineVoucherPaper" style="background:#fff;color:#14213d;padding:24px;margin-top:14px;border:1px solid #dbe4ef">
           <div style="display:flex;justify-content:space-between;border-bottom:3px solid #0b2d5c;padding-bottom:12px">
-            <div><div style="font-size:26px;font-weight:900;color:#0b2d5c">PTY-TECH</div><div style="color:#1763d1;font-weight:700">Professional Welding &amp; Solar Solutions</div><div>REPAIR VOUCHER / ပြုပြင်စရိတ်ဘောင်ချာ</div></div>
+            <div><div style="font-size:26px;font-weight:900;color:#0b2d5c">PTY-TECH</div><div style="color:#1763d1;font-weight:700">Professional Welding &amp; Solar Solutions</div><div>INVOICE / VOUCHER · ပြေစာ / ဘောင်ချာ</div></div>
             <div style="text-align:right"><div>Voucher: <strong id="ovPrintNo">—</strong></div><div>Date: <span id="ovPrintDate">—</span></div></div>
           </div>
           <p>Customer: <strong id="ovPrintCustomer">—</strong> · Phone: <span id="ovPrintPhone">—</span></p>
@@ -647,7 +647,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
         <p class="muted">ဘောင်ချာနံပါတ်၊ Customer အမည်၊ ဖုန်းနံပါတ်၊ Job No. ဖြင့် ရှာဖွေပြီး ပြန်ဖွင့်/ပြန်ထုတ်နိုင်သည်။</p>
         <label for="voucherHistorySearch">ဘောင်ချာမှတ်တမ်း ရှာရန်</label><input id="voucherHistorySearch" type="search" placeholder="Voucher No, Customer, Phone, Job No..." autocomplete="off">
         <p id="voucherHistoryCount" class="muted">မှတ်တမ်းဖတ်ရန် အသင့်</p>
-        <div class="table-wrap"><table style="min-width:850px"><thead><tr><th>Voucher No.</th><th>ရက်စွဲ</th><th>Customer</th><th>ဖုန်း</th><th>Job No.</th><th>Total (MMK)</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="voucherHistoryRows"><tr><td colspan="7">မှတ်တမ်းဖတ်ရန် အသင့်</td></tr></tbody></table></div>
+        <div class="table-wrap"><table style="min-width:850px"><thead><tr><th>Voucher No.</th><th>ရက်စွဲ</th><th>Customer</th><th>ဖုန်း</th><th>Job No.</th><th>Total (MMK)</th><th>Paid</th><th>Balance</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="voucherHistoryRows"><tr><td colspan="7">မှတ်တမ်းဖတ်ရန် အသင့်</td></tr></tbody></table></div>
       </div>
 
       <div class="card" id="recycleBinModule">
@@ -1314,10 +1314,10 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
       const filtered = rows.filter(v => [v.voucher_no,v.customer_name,v.customer_phone,v.repair_job_no,v.tracking_code].some(x => String(x ?? "").toLowerCase().includes(query)));
       body.replaceChildren();
       count.textContent = "ဘောင်ချာ " + filtered.length + " ခု" + (query ? " · ရှာဖွေမှုရလဒ်" : "");
-      if (!filtered.length) { const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.textContent=query?"ရှာဖွေမှုနှင့် ကိုက်ညီသော ဘောင်ချာမရှိပါ။":"ဘောင်ချာမှတ်တမ်း မရှိသေးပါ။";tr.appendChild(td);body.appendChild(tr);return; }
+      if (!filtered.length) { const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=9;td.textContent=query?"ရှာဖွေမှုနှင့် ကိုက်ညီသော ဘောင်ချာမရှိပါ။":"ဘောင်ချာမှတ်တမ်း မရှိသေးပါ။";tr.appendChild(td);body.appendChild(tr);return; }
       for (const v of filtered) {
         const tr=document.createElement("tr");
-        [v.voucher_no,formatDate(v.voucher_date),v.customer_name,v.customer_phone||"—",v.repair_job_no??"—",formatMMK(v.total_amount)].forEach(value=>{const td=document.createElement("td");td.textContent=String(value??"—");tr.appendChild(td);});
+        [v.voucher_no,formatDate(v.voucher_date),v.customer_name,v.customer_phone||"—",v.repair_job_no??"—",formatMMK(v.total_amount),formatMMK(v.paid_amount||0),formatMMK(Math.max(0,Number(v.total_amount||0)-Number(v.paid_amount||0)))].forEach(value=>{const td=document.createElement("td");td.textContent=String(value??"—");tr.appendChild(td);});
         const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent="ကြည့် / ပြန်ထုတ်";btn.addEventListener("click",()=>openSavedVoucher(v));td.appendChild(btn);
         const del=document.createElement("button");del.type="button";del.className="danger";del.style.marginLeft="6px";del.textContent="🗑 ဖျက်ရန်";
         del.addEventListener("click",async()=>{if(!window.confirm("Voucher "+v.voucher_no+" ကို Recycle Bin ထဲ ရွှေ့မလား?"))return;setButtonBusy(del,true,"ရွှေ့နေသည်...");try{await moveToRecycleBin("voucher",v.id,v,v.voucher_no);const {error}=await db.from("repair_vouchers").delete().eq("id",v.id);if(error)throw error;showMessage("Voucher ကို Recycle Bin ထဲ ရွှေ့ပြီးပါပြီ။");await loadVoucherHistory();}catch(e){showMessage("Voucher ဖျက်မရပါ: "+e.message,true);}finally{setButtonBusy(del,false);}});
