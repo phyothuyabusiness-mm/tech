@@ -141,33 +141,34 @@ tbody tr:hover{background:#f4f7ff}
 @media(prefers-reduced-motion:reduce){.workspace-nav{transition:none}}
 
 
-/* Persistent horizontal workspace menu bar */
+/* Sticky horizontal menu bar: remains visible while page content scrolls */
 #menuToggle,#menuClose,#menuBackdrop{display:none!important}
 .workspace-nav{
-  position:sticky;top:72px;left:auto;bottom:auto;z-index:50;
-  width:100%;margin:0 0 20px;padding:8px;
-  display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:7px;
-  overflow-x:auto;overflow-y:hidden;
-  background:#fffffff2;border:1px solid #dfe5f0;border-radius:16px;
-  box-shadow:0 8px 26px #14213d12;backdrop-filter:blur(20px);
-  transform:none;transition:none;scrollbar-width:thin;
+ position:sticky!important;top:0!important;z-index:100!important;
+ width:100%!important;max-width:100%!important;min-height:58px!important;
+ margin:0 0 20px!important;padding:8px 10px!important;
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;gap:8px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ white-space:nowrap!important;scrollbar-width:thin;
+ background:rgba(255,255,255,.96)!important;
+ border:1px solid #dfe5f0!important;border-radius:14px!important;
+ box-shadow:0 8px 24px rgba(20,33,61,.10)!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
 }
-.workspace-nav .sidebar-heading{display:none}
+.workspace-nav .sidebar-heading{display:none!important}
 .workspace-nav a{
-  flex:0 0 auto;white-space:nowrap;display:flex;align-items:center;
-  color:#52617a;border:1px solid transparent;background:transparent;
-  border-radius:11px;padding:11px 13px;font-size:12px;text-align:center;
+ flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;
+ white-space:nowrap!important;padding:10px 14px!important;border-radius:10px!important;
 }
-.workspace-nav a:hover,.workspace-nav a:focus{border-color:#e1e7ff;color:#304bd3;background:#f0f3ff}
-.workspace-nav a.is-active{background:#edf1ff;border-color:#dbe2ff;color:#344ed0;font-weight:800}
-html{scroll-padding-top:145px}
+html{scroll-padding-top:80px!important}
 @media(max-width:560px){
-  .workspace-nav{top:62px;margin-bottom:14px;padding:6px;border-radius:13px;gap:5px}
-  .workspace-nav a{padding:10px 11px;font-size:11px}
-  html{scroll-padding-top:125px}
+ .workspace-nav{top:0!important;min-height:52px!important;margin-bottom:14px!important;padding:6px!important;gap:5px!important;border-radius:11px!important}
+ .workspace-nav a{padding:9px 12px!important;font-size:11px!important}
+ html{scroll-padding-top:68px!important}
 }
 
-  
+
 /* PWA connectivity indicator */
 #connectivityBanner{position:sticky;top:0;z-index:19;padding:8px 16px;text-align:center;font-size:12px;font-weight:700;background:#123b2d;color:#9ff0c9;border-bottom:1px solid #28664e}
 #connectivityBanner.is-offline{background:#49351b;color:#ffe0a3;border-color:#80602c}
