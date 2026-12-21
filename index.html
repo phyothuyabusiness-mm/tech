@@ -447,22 +447,32 @@ body:has(#dashboard:not(.hidden)) header{padding-left:22px;padding-right:28px}
 }
 
 
-/* Voucher controls placed in the lower area below the voucher preview */
+/* Voucher action toolbar: fixed to viewport bottom and remains visible while scrolling */
 #voucherModule .voucher-actions{
- position:relative!important;inset:auto!important;z-index:2!important;
+ position:fixed!important;left:50%!important;right:auto!important;
+ bottom:calc(14px + env(safe-area-inset-bottom))!important;top:auto!important;
+ transform:translateX(-50%)!important;z-index:1000!important;
  display:flex!important;justify-content:center!important;align-items:center!important;
- flex-wrap:wrap!important;gap:10px!important;width:100%!important;max-width:100%!important;
- margin:12px 0 0!important;padding:12px 14px!important;box-sizing:border-box!important;
- border-radius:16px!important;background:rgba(245,248,255,.78)!important;
+ flex-wrap:nowrap!important;gap:10px!important;
+ width:max-content!important;max-width:calc(100vw - 28px)!important;
+ margin:0!important;padding:11px 13px!important;box-sizing:border-box!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+ border-radius:18px!important;background:rgba(245,248,255,.78)!important;
  border:1px solid rgba(255,255,255,.9)!important;
- box-shadow:0 8px 24px rgba(30,50,80,.12),inset 0 1px 0 rgba(255,255,255,.9)!important;
- -webkit-backdrop-filter:blur(22px) saturate(175%)!important;
- backdrop-filter:blur(22px) saturate(175%)!important;
+ box-shadow:0 10px 30px rgba(30,50,80,.18),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(180%)!important;
+ backdrop-filter:blur(24px) saturate(180%)!important;
 }
+#voucherModule .voucher-actions::-webkit-scrollbar{display:none!important}
 #voucherModule .voucher-actions button{flex:0 0 auto!important;white-space:nowrap!important}
+body:has(#voucherModule) main{padding-bottom:100px!important}
 @media(max-width:620px){
- #voucherModule .voucher-actions{justify-content:flex-start!important;overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:none!important}
- #voucherModule .voucher-actions::-webkit-scrollbar{display:none}
+ #voucherModule .voucher-actions{
+  left:10px!important;right:10px!important;bottom:calc(9px + env(safe-area-inset-bottom))!important;
+  width:auto!important;max-width:none!important;transform:none!important;
+  justify-content:flex-start!important;padding:8px!important;border-radius:16px!important;
+ }
+ #voucherModule .voucher-actions button{font-size:11px!important;padding:9px 12px!important}
 }
 
 </style>
