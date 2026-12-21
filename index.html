@@ -1153,11 +1153,12 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
       ["finance","Payments & Expenses"],["voucher","New Voucher"],
       ["voucherHistory","Voucher History"],["recycleBin","Recycle Bin"]
     ];
+    const quickActionTargetLabel = target => QUICK_ACTION_TARGETS.find(item=>item[0]===target)?.[1] || "Quick Action";
     let quickActionsDraft = [];
     function readQuickActions(){
       try {
         const saved=JSON.parse(localStorage.getItem(QUICK_ACTIONS_KEY)||"null");
-        if(Array.isArray(saved)) return saved.filter(x=>x&&typeof x.label==="string"&&QUICK_ACTION_TARGETS.some(t=>t[0]===x.target));
+        if(Array.isArray(saved)) return saved.filter(x=>x&&typeof x.label==="string"&&QUICK_ACTION_TARGETS.some(t=>t[0]===x.target)).map(x=>({...x,label:(!x.label.trim()||x.label.trim()==="New Action")?quickActionTargetLabel(x.target):x.label}));
       } catch(_) {}
       return QUICK_ACTION_DEFAULTS.map(x=>({...x}));
     }
@@ -1188,10 +1189,10 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
       const host=document.getElementById("quickActionEditRows");host.replaceChildren();
       quickActionsDraft.forEach((item,index)=>{
         const row=document.createElement("div");row.className="quick-action-edit-row";
-        const name=document.createElement("input");name.value=item.label;name.placeholder="Button အမည်";name.setAttribute("aria-label","Button အမည်");name.addEventListener("input",()=>item.label=name.value);
+        const name=document.createElement("input");name.value=item.label;name.placeholder="Button အမည်";name.setAttribute("aria-label","Button အမည်");name.addEventListener("input",()=>{item.label=name.value;item.customLabel=true;});
         const select=document.createElement("select");select.setAttribute("aria-label","လုပ်ဆောင်ချက်ရွေးရန်");
         QUICK_ACTION_TARGETS.forEach(([value,label])=>{const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o)});
-        select.value=item.target;select.addEventListener("change",()=>item.target=select.value);
+        select.value=item.target;select.addEventListener("change",()=>{const previousLabel=quickActionTargetLabel(item.target);item.target=select.value;if(!item.customLabel||!item.label.trim()||item.label==="New Action"||item.label===previousLabel){item.label=quickActionTargetLabel(item.target);name.value=item.label;item.customLabel=false;}});
         const remove=document.createElement("button");remove.type="button";remove.className="secondary";remove.textContent="ဖယ်ရှား";
         remove.addEventListener("click",()=>{quickActionsDraft.splice(index,1);renderQuickActionEditor()});
         row.append(name,select,remove);host.append(row);
@@ -1203,7 +1204,7 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
     });
     document.getElementById("addQuickAction").addEventListener("click",()=>{
       if(quickActionsDraft.length>=12){showMessage("Quick Action အများဆုံး ၁၂ ခု ထည့်နိုင်ပါသည်။",true);return;}
-      quickActionsDraft.push({id:"qa-"+Date.now(),label:"New Action",icon:"＋",target:"jobForm"});renderQuickActionEditor();
+      quickActionsDraft.push({id:"qa-"+Date.now(),label:quickActionTargetLabel("jobForm"),icon:"＋",target:"jobForm",customLabel:false});renderQuickActionEditor();
     });
     document.getElementById("cancelQuickActions").addEventListener("click",()=>document.getElementById("quickActionEditor").classList.add("hidden"));
     document.getElementById("saveQuickActions").addEventListener("click",()=>{
