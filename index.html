@@ -1522,7 +1522,6 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
         job_no: document.getElementById("voucherJobNo").value.trim() || null,
         job_id: voucherJobsCache.find(job => String(job.job_no) === document.getElementById("voucherJobNo").value)?.id || null,
         tracking_code: document.getElementById("voucherTracking").value.trim(),
-        job_mode: voucherJobsCache.find(job => String(job.job_no) === document.getElementById("voucherJobNo").value)?.job_mode || "repair",
         customer_phone: document.getElementById("voucherPhone").textContent === "—" ? "" : document.getElementById("voucherPhone").textContent,
         customer_address: document.getElementById("voucherAddress").textContent === "—" ? "" : document.getElementById("voucherAddress").textContent,
         device: document.getElementById("voucherDevice").textContent === "—" ? "" : document.getElementById("voucherDevice").textContent,
