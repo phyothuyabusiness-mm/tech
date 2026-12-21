@@ -54,3 +54,20 @@ A successful request should return HTTP 200 and JSON containing an `answer` fiel
 - Provider/account details are not exposed in error responses.
 - Do not upload customer phone numbers, personal data, or confidential repair records unless a privacy design explicitly requires it.
 - This assistant provides diagnostic guidance only. Verify with the machine's service manual and use qualified procedures for hazardous mains/DC bus circuits.
+
+
+## Enable Google Gemini alongside Cloudflare Workers AI
+
+The same Worker supports both providers. The frontend sends `provider: "cloudflare"` or `provider: "gemini"`; the existing Cloudflare Workers AI binding remains the default and is not removed.
+
+1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/api-keys).
+2. From `repair-ai/backend`, store it as a Cloudflare Worker secret (do not paste it into GitHub or the website):
+
+   ```bash
+   npx wrangler secret put GEMINI_API_KEY
+   ```
+
+3. Paste the existing Worker URL into the Repair AI page, choose **Google Gemini AI**, and test a short question in Myanmar and English.
+4. Choose **PTY-TECH Repair AI · Cloudflare** to continue using the existing Workers AI provider.
+
+Gemini requests use the `gemini-3.8-flash` model through Google's `generateContent` REST API. Gemini API usage is subject to the limits and pricing shown for the user's Google AI Studio project. If the secret is not configured, the Gemini option returns a setup message while Cloudflare AI continues to work.
