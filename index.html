@@ -476,15 +476,12 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
 }
 
 
-/* Editable Overview Quick Actions */
+/* Overview Quick Actions */
 .quick-action-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
 .quick-action-btn{min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:16px!important;background:rgba(255,255,255,.78)!important;color:#34445f!important;border:1px solid #e3e9f2!important;box-shadow:0 5px 18px rgba(30,50,80,.07)!important}
 .quick-action-btn .qa-icon{font-size:23px;line-height:1}
-.quick-action-editor{margin-top:14px;padding:14px;border:1px solid #dfe6f0;border-radius:14px;background:rgba(245,248,255,.8)}
-.quick-action-edit-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:10px}
-.quick-action-edit-row input,.quick-action-edit-row select{min-width:0;margin:0}
 @media(max-width:900px){.quick-action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.quick-action-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.quick-action-btn{min-height:72px;padding:9px 5px!important;font-size:11px!important}.quick-action-edit-row{grid-template-columns:1fr 1fr}.quick-action-edit-row button{grid-column:1/-1}}
+@media(max-width:520px){.quick-action-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.quick-action-btn{min-height:72px;padding:9px 5px!important;font-size:11px!important}}
 
 </style>
 </head>
@@ -595,15 +592,8 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
       <section class="card" id="overviewQuickActions" style="margin:0 0 18px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
           <div><h3 style="margin:0">⚡ Quick Actions · အမြန်လုပ်ဆောင်ရန်</h3><p class="muted" style="margin:5px 0 0">မကြာခဏအသုံးပြုသော လုပ်ဆောင်ချက်များ</p></div>
-          <button type="button" class="secondary" id="editQuickActions">✎ Edit</button>
         </div>
         <div id="quickActionButtons" class="quick-action-grid" aria-live="polite"></div>
-        <div id="quickActionEditor" class="quick-action-editor hidden">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>Quick Action ပြင်ဆင်ရန်</strong><button type="button" class="secondary" id="addQuickAction">＋ Add Button</button></div>
-          <div id="quickActionEditRows"></div>
-          <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px"><button type="button" class="secondary" id="cancelQuickActions">Cancel</button><button type="button" id="saveQuickActions">💾 Save</button></div>
-          <p class="muted" style="font-size:12px;margin-bottom:0">ပြင်ဆင်ချက်များကို ဒီ Browser ထဲတွင် အလိုအလျောက်သိမ်းထားပါမည်။</p>
-        </div>
       </section>
 
       <div class="card" id="overviewHero">
@@ -1147,25 +1137,6 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
       ["finance","Payments & Expenses"],["voucher","New Voucher"],
       ["voucherHistory","Voucher History"],["recycleBin","Recycle Bin"]
     ];
-    let quickActionsDraft = [];
-    function readQuickActions(){
-      try {
-        const saved=JSON.parse(localStorage.getItem(QUICK_ACTIONS_KEY)||"null");
-        if(Array.isArray(saved)) return saved.filter(x=>x&&typeof x.label==="string"&&QUICK_ACTION_TARGETS.some(t=>t[0]===x.target));
-      } catch(_) {}
-      return QUICK_ACTION_DEFAULTS.map(x=>({...x}));
-    }
-    function runQuickAction(target){
-      if(!QUICK_ACTION_TARGETS.some(item=>item[0]===target)) return;
-      showDashboardView(target);
-      if(target==="customers") loadCustomers();
-      if(target==="inventory") loadInventory();
-      if(target==="finance") loadFinance();
-      if(target==="voucher"){startNewVoucher();initVoucher();}
-      if(target==="voucherHistory") loadVoucherHistory();
-      if(target==="recycleBin") loadRecycleBin();
-      setMenuOpen(false);
-    }
     function renderQuickActions(){
       const host=document.getElementById("quickActionButtons"); if(!host)return;
       host.replaceChildren();
@@ -1178,36 +1149,6 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
         host.append(b);
       });
     }
-    function renderQuickActionEditor(){
-      const host=document.getElementById("quickActionEditRows");host.replaceChildren();
-      quickActionsDraft.forEach((item,index)=>{
-        const row=document.createElement("div");row.className="quick-action-edit-row";
-        const name=document.createElement("input");name.value=item.label;name.placeholder="Button အမည်";name.setAttribute("aria-label","Button အမည်");name.addEventListener("input",()=>item.label=name.value);
-        const select=document.createElement("select");select.setAttribute("aria-label","လုပ်ဆောင်ချက်ရွေးရန်");
-        QUICK_ACTION_TARGETS.forEach(([value,label])=>{const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o)});
-        select.value=item.target;select.addEventListener("change",()=>item.target=select.value);
-        const remove=document.createElement("button");remove.type="button";remove.className="secondary";remove.textContent="ဖယ်ရှား";
-        remove.addEventListener("click",()=>{quickActionsDraft.splice(index,1);renderQuickActionEditor()});
-        row.append(name,select,remove);host.append(row);
-      });
-    }
-    document.getElementById("editQuickActions").addEventListener("click",()=>{
-      quickActionsDraft=readQuickActions().map(x=>({...x}));
-      renderQuickActionEditor();document.getElementById("quickActionEditor").classList.remove("hidden");
-    });
-    document.getElementById("addQuickAction").addEventListener("click",()=>{
-      if(quickActionsDraft.length>=12){showMessage("Quick Action အများဆုံး ၁၂ ခု ထည့်နိုင်ပါသည်။",true);return;}
-      quickActionsDraft.push({id:"qa-"+Date.now(),label:"New Action",icon:"＋",target:"jobForm"});renderQuickActionEditor();
-    });
-    document.getElementById("cancelQuickActions").addEventListener("click",()=>document.getElementById("quickActionEditor").classList.add("hidden"));
-    document.getElementById("saveQuickActions").addEventListener("click",()=>{
-      const clean=quickActionsDraft.filter(x=>String(x.label||"").trim()).map(x=>({...x,label:String(x.label).trim()}));
-      try{
-        localStorage.setItem(QUICK_ACTIONS_KEY,JSON.stringify(clean));
-        document.getElementById("quickActionEditor").classList.add("hidden");
-        renderQuickActions();showMessage("Quick Actions သိမ်းပြီးပါပြီ။");
-      }catch(_){showMessage("Quick Actions သိမ်းမရပါ။ Browser Storage ကို စစ်ပါ။",true);}
-    });
     renderQuickActions();
 
     function showDashboard(signedIn) {
