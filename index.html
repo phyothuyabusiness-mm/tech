@@ -324,6 +324,77 @@ button.danger{background:#351c2b;border-color:#71384b;color:#ffb8c5;box-shadow:n
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
 
+
+/* PTY-TECH Apple Minimal UI — visual layer only */
+:root{
+  color-scheme:light;
+  --apple-bg:#f5f5f7;--apple-surface:#ffffff;--apple-text:#1d1d1f;
+  --apple-muted:#6e6e73;--apple-line:#e5e5ea;--apple-blue:#0071e3;
+}
+html,body{background:var(--apple-bg)!important;color:var(--apple-text)!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+header{
+  background:rgba(255,255,255,.88)!important;color:var(--apple-text)!important;
+  border-bottom:1px solid rgba(0,0,0,.07)!important;
+  box-shadow:0 2px 14px rgba(0,0,0,.035)!important;backdrop-filter:blur(18px)
+}
+header h2,header strong,header .subbrand{color:var(--apple-text)!important}
+header .subbrand{opacity:.68}
+.brand-mark{box-shadow:0 5px 16px rgba(0,113,227,.13)!important}
+main{color:var(--apple-text)!important}
+.workspace-nav{
+  background:rgba(255,255,255,.94)!important;border:1px solid var(--apple-line)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.045)!important;backdrop-filter:blur(18px)
+}
+.workspace-nav .sidebar-heading{border-bottom-color:var(--apple-line)!important}
+.sidebar-kicker{color:var(--apple-blue)!important}
+.sidebar-heading strong,.sidebar-heading>span:last-child{color:var(--apple-text)!important}
+.workspace-nav a{color:#515154!important;border-color:transparent!important}
+.workspace-nav a:hover,.workspace-nav a:focus{color:var(--apple-text)!important;background:#f5f5f7!important;border-color:#e8e8ed!important}
+.workspace-nav a.is-active{
+  color:#fff!important;background:var(--apple-blue)!important;border-color:var(--apple-blue)!important;
+  box-shadow:none!important
+}
+.card,.module-tile,#login{
+  background:var(--apple-surface)!important;color:var(--apple-text)!important;
+  border:1px solid rgba(0,0,0,.055)!important;border-radius:18px!important;
+  box-shadow:0 5px 22px rgba(0,0,0,.045)!important
+}
+.card h1,.card h2,.card h3,.card h4,.module-tile strong,#login h3{color:var(--apple-text)!important}
+.card p,.card small,.module-note{color:var(--apple-muted)!important}
+.module-note{background:#f5f5f7!important;border-color:var(--apple-line)!important}
+#message:not(:empty){color:#1d1d1f!important;background:#fff!important;border:1px solid var(--apple-line)!important;box-shadow:0 4px 16px rgba(0,0,0,.04)!important}
+#jobCount{background:#f5f5f7!important;border-color:var(--apple-line)!important;color:#424245!important}
+.table-wrap{background:#fff!important;border:1px solid var(--apple-line)!important;border-radius:14px!important}
+table{color:var(--apple-text)!important}
+th{background:#f5f5f7!important;color:#515154!important;border-bottom:1px solid var(--apple-line)!important}
+td{color:#303034!important;border-bottom-color:#ededf0!important}
+tbody tr,tbody tr:nth-child(even){background:#fff!important}
+tbody tr:hover{background:#f8f8fa!important}
+input,textarea,select,.status-select{
+  color:var(--apple-text)!important;background:#fff!important;border:1px solid #d2d2d7!important;
+  border-radius:10px!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.025)!important
+}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(0,113,227,.16)!important;border-color:var(--apple-blue)!important}
+input::placeholder,textarea::placeholder{color:#86868b!important}
+label{color:#424245!important}
+button{
+  color:#fff!important;background:var(--apple-blue)!important;border:1px solid var(--apple-blue)!important;
+  border-radius:999px!important;box-shadow:none!important;font-weight:600
+}
+button:hover{filter:brightness(.96)}
+button.secondary{color:var(--apple-blue)!important;background:#fff!important;border:1px solid #d2d2d7!important;box-shadow:none!important}
+button.danger{color:#d70015!important;background:#fff!important;border:1px solid #f0c7cb!important;box-shadow:none!important}
+#login{background:#fff!important;border-color:var(--apple-line)!important}
+#login:before{color:var(--apple-blue)!important}
+#editNotice{background:#eef5ff!important;color:#0759a5!important}
+@media(max-width:1050px){
+  .workspace-nav{background:rgba(255,255,255,.96)!important;border-color:var(--apple-line)!important}
+}
+@media(max-width:560px){
+  .card,.module-tile{border-radius:15px!important}
+}
+
 </style>
 </head>
 
