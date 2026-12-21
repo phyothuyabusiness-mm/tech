@@ -480,6 +480,20 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
 
 /* Editable Overview Quick Actions */
 /* Header Liquid Glass actions */
+/* Repair Jobs: responsive row cards, no horizontal scrolling */
+#jobList .table-wrap{overflow-x:hidden!important;overflow-y:visible!important;width:100%;max-width:100%}
+#jobList .repair-jobs-table{width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:separate;border-spacing:0 7px}
+#jobList .repair-jobs-table thead{display:none}
+#jobList .repair-jobs-table tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#jobList .repair-jobs-table tbody tr{display:flex;flex-direction:column;min-width:0;border:1px solid var(--apple-line,#dfe5ef);border-radius:13px;background:var(--card-bg,#fff);padding:8px 12px;box-shadow:0 4px 14px rgba(25,40,70,.06)}
+#jobList .repair-jobs-table tbody td{display:grid;grid-template-columns:minmax(105px,38%) minmax(0,1fr);align-items:start;gap:8px;padding:6px 2px!important;border:0!important;border-bottom:1px solid rgba(120,135,160,.14)!important;min-width:0;white-space:normal!important;overflow-wrap:anywhere;font-size:12px}
+#jobList .repair-jobs-table tbody td:last-child{border-bottom:0!important}
+#jobList .repair-jobs-table tbody td:before{content:attr(data-label);font-weight:650;color:var(--muted,#64748b);font-size:11px}
+#jobList .repair-jobs-table tbody td:empty:after{content:"—";color:#9aa4b2}
+#jobList .repair-jobs-table tbody td button,#jobList .repair-jobs-table tbody td select{max-width:100%;min-width:0;white-space:normal}
+@media(max-width:900px){#jobList .repair-jobs-table tbody{grid-template-columns:1fr}}
+@media(min-width:1500px){#jobList .repair-jobs-table tbody{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 /* Compact top-row Liquid Glass Quick Action shortcuts */
 .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
 .header-quick-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
@@ -905,7 +919,7 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
         <input id="jobSearch" type="search" placeholder="Job No, Tracking Code, Customer, Phone, Device..." autocomplete="off">
 
         <div class="table-wrap">
-          <table style="min-width:1180px">
+          <table class="repair-jobs-table">
             <thead>
               <tr>
                 <th>Job No.</th>
@@ -936,6 +950,23 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
 
   <script>
     "use strict";
+
+    // Add column labels to Repair Job cells for responsive, no-side-scroll cards.
+    (function setupRepairJobResponsiveRows(){
+      const body=document.getElementById("jobs");
+      const table=body?.closest("table");
+      if(!body||!table)return;
+      const labels=Array.from(table.querySelectorAll("thead th")).map(th=>th.textContent.trim());
+      const applyLabels=()=>{
+        Array.from(body.rows).forEach(row=>{
+          Array.from(row.cells).forEach((cell,index)=>{
+            if(labels[index])cell.setAttribute("data-label",labels[index]);
+          });
+        });
+      };
+      applyLabels();
+      new MutationObserver(applyLabels).observe(body,{childList:true,subtree:true});
+    })();
 
     // Supabase Project Settings မှ ရရှိသော အချက်အလက်များ
     const SUPABASE_URL =
