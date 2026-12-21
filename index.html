@@ -446,60 +446,6 @@ body:has(#dashboard:not(.hidden)) header{padding-left:22px;padding-right:28px}
  body:has(#dashboard:not(.hidden)) main{padding:13px 10px!important}
 }
 
-
-/* PTY-TECH Liquid Glass bottom navigation — stays visible during page scroll */
-body:has(#dashboard:not(.hidden)) main{
-  margin:0!important;width:100%!important;max-width:1600px!important;
-  padding-bottom:118px!important;
-}
-#menuToggle,#menuClose,#menuBackdrop{display:none!important}
-.workspace-nav,
-body:has(#dashboard:not(.hidden)) .workspace-nav{
-  position:fixed!important;z-index:999!important;
-  top:auto!important;right:auto!important;left:50%!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;
-  width:max-content!important;max-width:calc(100vw - 32px)!important;
-  height:auto!important;min-height:0!important;max-height:76px!important;
-  margin:0!important;padding:9px 11px!important;
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  align-items:center!important;gap:6px!important;
-  overflow-x:auto!important;overflow-y:hidden!important;
-  white-space:nowrap!important;scrollbar-width:none!important;
-  transform:translateX(-50%)!important;transition:none!important;
-  background:rgba(245,248,255,.70)!important;
-  border:1px solid rgba(255,255,255,.82)!important;border-radius:24px!important;
-  box-shadow:0 12px 38px rgba(24,42,75,.20),inset 0 1px 0 rgba(255,255,255,.92)!important;
-  -webkit-backdrop-filter:blur(28px) saturate(180%)!important;
-  backdrop-filter:blur(28px) saturate(180%)!important;
-}
-.workspace-nav::-webkit-scrollbar{display:none!important}
-.workspace-nav .sidebar-heading{display:none!important}
-.workspace-nav a{
-  flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;
-  justify-content:center!important;min-height:42px!important;
-  padding:10px 14px!important;border:1px solid transparent!important;border-radius:15px!important;
-  white-space:nowrap!important;font-size:12px!important;font-weight:650!important;
-  background:rgba(255,255,255,.30)!important;color:#4c5b73!important;
-}
-.workspace-nav a:hover,.workspace-nav a:focus{
-  background:rgba(255,255,255,.76)!important;border-color:rgba(255,255,255,.9)!important;
-}
-.workspace-nav a.is-active{
-  color:#fff!important;background:linear-gradient(135deg,rgba(65,112,235,.94),rgba(80,91,210,.90))!important;
-  border-color:rgba(255,255,255,.45)!important;box-shadow:0 4px 14px rgba(59,91,190,.24)!important;
-}
-html{scroll-padding-top:90px!important;scroll-padding-bottom:110px!important}
-@media(max-width:900px){
-  body:has(#dashboard:not(.hidden)) main{margin:0!important;width:100%!important;padding-bottom:112px!important}
-  .workspace-nav,
-  body:has(#dashboard:not(.hidden)) .workspace-nav{
-    left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;
-    width:auto!important;max-width:none!important;max-height:68px!important;
-    padding:7px!important;border-radius:20px!important;transform:none!important;
-  }
-  .workspace-nav a{min-height:40px!important;padding:9px 12px!important;font-size:11px!important}
-}
-@media(prefers-reduced-motion:reduce){.workspace-nav a{transition:none!important}}
-
 </style>
 </head>
 
