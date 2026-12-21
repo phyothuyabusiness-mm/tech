@@ -480,6 +480,15 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
 
 /* Editable Overview Quick Actions */
 /* Header Liquid Glass actions */
+/* Compact top-row Liquid Glass Quick Action shortcuts */
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+.header-quick-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+.header-quick-action{min-height:34px;padding:7px 11px!important;border:1px solid rgba(255,255,255,.78)!important;border-radius:12px!important;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(219,232,255,.38))!important;color:#263750!important;backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);box-shadow:0 6px 18px rgba(40,60,90,.10),inset 0 1px 0 rgba(255,255,255,.92)!important;font-size:10px!important;white-space:nowrap}
+.header-glass-btn{min-height:34px;padding:7px 11px!important;font-size:10px!important;white-space:nowrap}
+#logout{position:static!important;z-index:auto!important;margin-left:4px}
+@media(max-width:900px){.header-actions{order:4;width:100%;flex-basis:100%;justify-content:flex-start}.header-quick-actions{justify-content:flex-start}}
+@media(max-width:560px){.header-actions{gap:5px}.header-quick-actions{gap:5px}.header-quick-action{padding:6px 8px!important;font-size:9px!important}}
+
 .header-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
 .header-glass-btn{min-height:38px;padding:8px 14px!important;border:1px solid rgba(255,255,255,.76)!important;border-radius:14px!important;background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(214,230,255,.38))!important;color:#263750!important;backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);box-shadow:0 8px 24px rgba(40,60,90,.12),inset 0 1px 0 rgba(255,255,255,.92)!important;font-size:11px!important}
 .header-glass-btn:hover{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(210,228,255,.55))!important}
@@ -512,7 +521,9 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
     </div>
     <div class="top-search-wrap"><span aria-hidden="true">⌕</span><input id="topWorkspaceSearch" type="search" placeholder="Search Job, Customer, Tracking Code..." autocomplete="off" aria-label="Search jobs, customers, and tracking codes"></div>
     <div class="header-actions hidden" id="headerActions">
-      <button type="button" id="addQuickActionTop" class="header-glass-btn">＋ Add Button</button>
+      <div id="quickActionButtons" class="header-quick-actions" aria-live="polite"></div>
+      <button type="button" id="addQuickActionTop" class="header-glass-btn">Add Button</button>
+      <button type="button" id="editQuickActions" class="header-glass-btn">Edit</button>
       <button type="button" id="logout" class="header-glass-btn logout-glass-btn">Logout</button>
     </div>
     <div class="header-pill"><span style="color:#35d39a">●</span><span class="desktop-label">Secure Workspace</span><span>MM / EN</span></div>
@@ -609,18 +620,11 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
         <p id="offlinePinSetupStatus" class="muted" role="status"></p>
       </section>
 
-      <section class="card" id="overviewQuickActions" style="margin:0 0 18px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-          <div><h3 style="margin:0">⚡ Quick Actions · အမြန်လုပ်ဆောင်ရန်</h3><p class="muted" style="margin:5px 0 0">မကြာခဏအသုံးပြုသော လုပ်ဆောင်ချက်များ</p></div>
-          <button type="button" class="quick-action-edit-btn" id="editQuickActions">✎ Edit</button>
-        </div>
-        <div id="quickActionButtons" class="quick-action-grid" aria-live="polite"></div>
-        <div id="quickActionEditor" class="quick-action-editor quick-action-glass hidden">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>Quick Action ပြင်ဆင်ရန်</strong><button type="button" class="secondary" id="addQuickAction">＋ Add Button</button></div>
-          <div id="quickActionEditRows"></div>
-          <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px"><button type="button" class="secondary" id="cancelQuickActions">Cancel</button><button type="button" id="saveQuickActions">💾 Save</button></div>
-          <p class="muted" style="font-size:12px;margin-bottom:0">ပြင်ဆင်ချက်များကို ဒီ Browser ထဲတွင် အလိုအလျောက်သိမ်းထားပါမည်။</p>
-        </div>
+      <section id="quickActionEditor" class="quick-action-editor quick-action-glass hidden" style="margin:12px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>Quick Action ပြင်ဆင်ရန်</strong><button type="button" class="secondary" id="addQuickAction">Add Button</button></div>
+        <div id="quickActionEditRows"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px"><button type="button" class="secondary" id="cancelQuickActions">Cancel</button><button type="button" id="saveQuickActions">Save</button></div>
+        <p class="muted" style="font-size:12px;margin-bottom:0">ပြင်ဆင်ချက်များကို ဒီ Browser ထဲတွင် အလိုအလျောက်သိမ်းထားပါမည်။</p>
       </section>
 
       <section class="card" id="excelSyncModule" style="margin:18px 0">
@@ -1180,10 +1184,8 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
       const host=document.getElementById("quickActionButtons"); if(!host)return;
       host.replaceChildren();
       readQuickActions().forEach(item=>{
-        const b=document.createElement("button");b.type="button";b.className="quick-action-btn";
-        const icon=document.createElement("span");icon.className="qa-icon";icon.textContent=item.icon||"•";
-        const label=document.createElement("span");label.textContent=item.label;
-        b.append(icon,label);
+        const b=document.createElement("button");b.type="button";b.className="header-quick-action";
+        b.textContent=item.label;
         b.addEventListener("click",()=>runQuickAction(item.target));
         host.append(b);
       });
@@ -1204,6 +1206,7 @@ body:has(#voucherModule) main{padding-bottom:100px!important}
     document.getElementById("editQuickActions").addEventListener("click",()=>{
       quickActionsDraft=readQuickActions().map(x=>({...x}));
       renderQuickActionEditor();document.getElementById("quickActionEditor").classList.remove("hidden");
+      document.getElementById("quickActionEditor").scrollIntoView({behavior:"smooth",block:"nearest"});
     });
     function addQuickActionDraft(){
       if(quickActionsDraft.length>=12){showMessage("Quick Action အများဆုံး ၁၂ ခု ထည့်နိုင်ပါသည်။",true);return false;}
