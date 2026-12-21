@@ -705,12 +705,21 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
             </div>
 
             <div>
-              <label for="device_type">စက်အမျိုးအစား *</label>
+              <label for="job_mode">လုပ်ငန်းအမျိုးအစား (Mode) *</label>
+              <select id="job_mode" name="job_mode" required>
+                <option value="repair">စက်ပြင် · Repair</option>
+                <option value="solar_install">ဆိုလာ အသစ်ဆင် · Solar Installation</option>
+                <option value="goods_purchase">ပစ္စည်းဝယ် · Goods Purchase</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="device_type">စက် / ပစ္စည်းအမျိုးအစား *</label>
               <input
                 id="device_type"
                 name="device_type"
                 required
-                placeholder="ဥပမာ - Welding Machine"
+                placeholder="ဥပမာ - Welding Machine / Solar Panel"
               >
             </div>
 
@@ -2406,6 +2415,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
             customer_name: values.customer_name.trim(),
             customer_phone: values.customer_phone.trim(),
             customer_address: values.customer_address.trim() || null,
+            job_mode: values.job_mode || "repair",
             device_type: values.device_type.trim(),
             brand_model: values.brand_model.trim() || null,
             problem_description: values.problem_description.trim(),
