@@ -1073,6 +1073,17 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
       const tr = document.createElement("tr");
       tr.innerHTML = '<td style="padding:5px;text-align:center;border-bottom:1px solid #e2e8f0">'+n+'</td><td style="padding:5px;border-bottom:1px solid #e2e8f0"><input aria-label="Item '+n+'" list="voucherItemOptions" placeholder="Item / Service" style="width:100%;min-width:150px;color:#14213d;background:#fff;border:1px solid #cbd5e1"></td><td style="padding:5px;text-align:right;border-bottom:1px solid #e2e8f0"><input class="vqty" type="number" min="0" step="1" value="1" style="display:block;width:70px;margin-left:auto;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td style="padding:5px;text-align:right;border-bottom:1px solid #e2e8f0"><input class="vprice" type="number" min="0" step="1" value="0" style="display:block;width:125px;margin-left:auto;color:#14213d;background:#fff;border:1px solid #cbd5e1;text-align:right"></td><td class="vamount" style="padding:10px;text-align:right;border-bottom:1px solid #e2e8f0">0</td><td class="no-print" style="padding:5px"><button type="button" class="secondary vremove" aria-label="Remove item">×</button></td>';
       body.appendChild(tr);
+      const itemInput = tr.querySelector('input[aria-label^="Item"]');
+      itemInput.addEventListener("input", () => {
+        calculateVoucher();
+        const rows = [...body.querySelectorAll("tr")];
+        const lastRow = rows[rows.length - 1];
+        const lastItem = lastRow?.querySelector('input[aria-label^="Item"]');
+        if (lastItem && lastItem.value.trim()) {
+          const hasNextBlank = rows.length > 1 && !rows[rows.length - 2].querySelector('input[aria-label^="Item"]')?.value.trim();
+          if (!hasNextBlank) addVoucherItem();
+        }
+      });
       tr.querySelectorAll(".vqty,.vprice").forEach(input => input.addEventListener("input", calculateVoucher));
       tr.querySelector(".vremove").addEventListener("click", () => {
         if (body.children.length <= 1) return;
@@ -1354,7 +1365,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
         });
         if (!window.html2canvas) await loadScript("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js");
         if (!window.jspdf?.jsPDF) await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
-        const canvas = await window.html2canvas(area, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, onclone: (clonedDoc) => { clonedDoc.querySelectorAll("#voucherPrintArea .no-print").forEach((el) => { el.style.display = "none"; }); const jobField = clonedDoc.querySelector("#voucherPrintArea #voucherJobNo"); if (jobField && !jobField.value.trim()) jobField.closest("label")?.style.setProperty("display", "none"); const trackingField = clonedDoc.querySelector("#voucherPrintArea #voucherTracking"); if (trackingField && !trackingField.value.trim()) trackingField.closest("label")?.style.setProperty("display", "none"); const rows = clonedDoc.querySelectorAll("#voucherPrintArea #voucherItems tr"); rows.forEach((row) => { const qty = row.querySelector(".vqty"); const price = row.querySelector(".vprice"); if (qty) { qty.style.display = "block"; qty.style.marginLeft = "auto"; qty.style.textAlign = "right"; } if (price) { price.style.display = "block"; price.style.marginLeft = "auto"; price.style.textAlign = "right"; } }); } });
+        const canvas = await window.html2canvas(area, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, onclone: (clonedDoc) => { clonedDoc.querySelectorAll("#voucherPrintArea .no-print").forEach((el) => { el.style.display = "none"; }); clonedDoc.querySelectorAll("#voucherPrintArea #voucherItems tr").forEach((row) => { const item = row.querySelector('input[aria-label^="Item"]'); if (!item || !item.value.trim()) row.remove(); }); const jobField = clonedDoc.querySelector("#voucherPrintArea #voucherJobNo"); if (jobField && !jobField.value.trim()) jobField.closest("label")?.style.setProperty("display", "none"); const trackingField = clonedDoc.querySelector("#voucherPrintArea #voucherTracking"); if (trackingField && !trackingField.value.trim()) trackingField.closest("label")?.style.setProperty("display", "none"); const rows = clonedDoc.querySelectorAll("#voucherPrintArea #voucherItems tr"); rows.forEach((row) => { const qty = row.querySelector(".vqty"); const price = row.querySelector(".vprice"); if (qty) { qty.style.display = "block"; qty.style.marginLeft = "auto"; qty.style.textAlign = "right"; } if (price) { price.style.display = "block"; price.style.marginLeft = "auto"; price.style.textAlign = "right"; } }); } });
         const pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
         const margin = 8;
         const pageW = pdf.internal.pageSize.getWidth() - margin * 2;
@@ -1385,7 +1396,7 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
             document.head.appendChild(script);
           });
         }
-        const canvas = await window.html2canvas(area, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, onclone: (clonedDoc) => { clonedDoc.querySelectorAll("#voucherPrintArea .no-print").forEach((el) => { el.style.display = "none"; }); const jobField = clonedDoc.querySelector("#voucherPrintArea #voucherJobNo"); if (jobField && !jobField.value.trim()) jobField.closest("label")?.style.setProperty("display", "none"); const trackingField = clonedDoc.querySelector("#voucherPrintArea #voucherTracking"); if (trackingField && !trackingField.value.trim()) trackingField.closest("label")?.style.setProperty("display", "none"); const rows = clonedDoc.querySelectorAll("#voucherPrintArea #voucherItems tr"); rows.forEach((row) => { const qty = row.querySelector(".vqty"); const price = row.querySelector(".vprice"); if (qty) { qty.style.display = "block"; qty.style.marginLeft = "auto"; qty.style.textAlign = "right"; } if (price) { price.style.display = "block"; price.style.marginLeft = "auto"; price.style.textAlign = "right"; } }); }});
+        const canvas = await window.html2canvas(area, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, onclone: (clonedDoc) => { clonedDoc.querySelectorAll("#voucherPrintArea .no-print").forEach((el) => { el.style.display = "none"; }); clonedDoc.querySelectorAll("#voucherPrintArea #voucherItems tr").forEach((row) => { const item = row.querySelector('input[aria-label^="Item"]'); if (!item || !item.value.trim()) row.remove(); }); const jobField = clonedDoc.querySelector("#voucherPrintArea #voucherJobNo"); if (jobField && !jobField.value.trim()) jobField.closest("label")?.style.setProperty("display", "none"); const trackingField = clonedDoc.querySelector("#voucherPrintArea #voucherTracking"); if (trackingField && !trackingField.value.trim()) trackingField.closest("label")?.style.setProperty("display", "none"); const rows = clonedDoc.querySelectorAll("#voucherPrintArea #voucherItems tr"); rows.forEach((row) => { const qty = row.querySelector(".vqty"); const price = row.querySelector(".vprice"); if (qty) { qty.style.display = "block"; qty.style.marginLeft = "auto"; qty.style.textAlign = "right"; } if (price) { price.style.display = "block"; price.style.marginLeft = "auto"; price.style.textAlign = "right"; } }); }});
         const link = document.createElement("a");
         const voucherNo = (document.getElementById("voucherNumber")?.value || "PTY-TECH-Voucher").replace(/[^a-z0-9_-]/gi, "_");
         link.download = voucherNo + ".png";
@@ -1400,7 +1411,11 @@ button.danger{color:#d70015!important;background:#fff!important;border:1px solid
       initVoucher();
       const printStyle = document.createElement("style");
       printStyle.id = "voucherPrintStyle";
-      printStyle.textContent = '@media print{body *{visibility:hidden!important}#voucherPrintArea,#voucherPrintArea *{visibility:visible!important}#voucherPrintArea{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:12mm!important;border-radius:0!important}#voucherPrintArea input{border:0!important;box-shadow:none!important;padding:3px!important}#voucherPrintArea .no-print{display:none!important}@page{size:A4;margin:8mm}}';
+      printStyle.textContent = '@media print{body *{visibility:hidden!important}#voucherPrintArea,#voucherPrintArea *{visibility:visible!important}#voucherPrintArea{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:12mm!important;border-radius:0!important}#voucherPrintArea input{border:0!important;box-shadow:none!important;padding:3px!important}#voucherPrintArea .no-print,#voucherPrintArea tr.voucher-empty-row{display:none!important}@page{size:A4;margin:8mm}}';
+      document.querySelectorAll("#voucherItems tr").forEach(row => {
+        const item = row.querySelector('input[aria-label^="Item"]');
+        row.classList.toggle("voucher-empty-row", !item?.value.trim());
+      });
       document.head.appendChild(printStyle);
       window.print();
       printStyle.remove();
